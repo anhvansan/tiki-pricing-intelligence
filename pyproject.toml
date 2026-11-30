@@ -1,0 +1,38 @@
+[project]
+name = "tiki-price-intelligence"
+version = "0.1.0"
+description = "Tiki Price & Promotion Intelligence (Hybrid DE + AE)"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.0",
+    "pydantic-settings>=2.0",
+    "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.8",
+    "sqlfluff>=3.0",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+exclude = [
+    "dbt_tiki/target",
+    ".venv",
+]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.sqlfluff.core]
+dialect = "bigquery"
+templater = "jinja"
+max_line_length = 100

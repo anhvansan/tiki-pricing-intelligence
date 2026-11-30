@@ -1,0 +1,12 @@
+# Code Map — Bản đồ khái niệm & Mã nguồn
+
+> Bảng đối chiếu giữa khái niệm DE/AE (Fxx/Txx) và vị trí triển khai thực tế trong repository.
+
+| Khái niệm | Module | File:dòng | Symbol | Cập nhật ở task |
+| ----- | ----- | ----- | ----- | ----- |
+| Environment Settings & Secret Masking | T08 / R6 | `src/common/config.py:17` | `Settings` | 1.1 |
+| Cached Settings Provider | T08 | `src/common/config.py:50` | `get_settings` | 1.1 |
+| YAML Config Loader | T08 | `src/common/config.py:55` | `load_yaml_config` | 1.1 |
+| Lint, Test & SQLFluff Config | T08 | `pyproject.toml:1` | `tool.ruff / tool.pytest / tool.sqlfluff` | 1.1 |
+| Git Secrets & Fixture Whitelist | T08 / R6 | `.gitignore:1` | `.env / secrets/ / *.json` | 1.1 |
+| Shell Script LF Line Ending | T07 | `.gitattributes:1` | `*.sh text eol=lf` | 1.1 |

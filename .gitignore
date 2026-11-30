@@ -1,0 +1,46 @@
+# Environment & Secrets (R6)
+.env
+.env.*
+!.env.example
+secrets/
+*.json
+!tests/fixtures/*.json
+!tests/fixtures/**/*.json
+
+# Local data & runtime state
+data/
+docker_data/
+DATA_ROOT/
+*.parquet
+*.jsonl
+*.jsonl.gz
+*.sqlite3
+*.db
+
+# dbt artifacts
+dbt_tiki/target/
+dbt_tiki/dbt_packages/
+dbt_tiki/logs/
+
+# Python virtualenvs & caches
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+dist/
+build/
+.coverage
+
+# OS artifacts
+.DS_Store
+Thumbs.db
+
+PROJECT_BACKLOG_TIKI.md
+docs/lessons/
+docs/progress/
