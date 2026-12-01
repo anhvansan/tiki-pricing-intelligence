@@ -20,3 +20,7 @@
 | Price & Promo SHA-256 Hashing | F03 / R12 | `src/common/hashing.py:8` | `compute_price_promo_hash` | 2.2 |
 | Data Contract & DLQ Validation | F03 / T02 | `src/crawler/validator.py:209` | `validate_listings` | 2.2 |
 | Schema Drift Detector | F03 / T02 | `src/crawler/drift.py:90` | `detect_schema_drift` | 2.2 |
+| Deduplication & Coverage Calculation | F02 / R11 | `src/crawler/parser.py:61` | `deduplicate_items / compute_coverage` | 2.3 |
+| Idempotent Raw JSONL.gz Partition Writer | F01 / R9 | `src/crawler/parser.py:98` | `write_jsonl_gz` | 2.3 |
+| Rate Limit, Retry & Circuit Breaker | F02 / T01 | `src/crawler/client.py:207` | `TikiAsyncClient.fetch_page` | 2.3 |
+| Async Crawl CLI Runner | F01 / F02 | `src/crawler/run.py:40` | `run_crawl` | 2.3 |

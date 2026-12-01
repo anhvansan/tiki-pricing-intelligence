@@ -1,0 +1,14 @@
+# Cấu hình Async Crawler cho Tiki Public Listing API (ADR-004)
+api_url: "https://tiki.vn/api/personalish/v1/blocks/listings"
+
+headers:
+  User-Agent: "Mozilla/5.0"
+  Accept: "application/json"
+
+requests_per_second: 1.5
+max_concurrency: 3
+timeout_sec: 15.0
+max_retries: 4
+backoff_min_sec: 1.0
+backoff_max_sec: 20.0
+circuit_breaker_threshold: 5

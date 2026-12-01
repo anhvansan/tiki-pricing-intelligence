@@ -16,7 +16,8 @@
 | `google-cloud-storage` | `3.17.2` | Upload/quản lý dữ liệu Raw, Processed, DLQ trên GCS | 1.2 |
 | `google-cloud-bigquery` | `3.47.0` | Truy vấn & Load Parquet từ GCS vào BigQuery | 1.2 |
 | `sqlfluff` | `TBD` | Lint SQL dialect `bigquery` (đã cấu hình trong `pyproject.toml`) | 4.1 / 7.1 |
-| `httpx` / `aiolimiter` / `tenacity` | `0.28.1` / `1.2.1` / `9.0.0` (Docker) | Async Crawler & Rate Limit/Retry | 1.3 (Docker) / 2.3 |
+| `httpx` / `aiolimiter` / `tenacity` | `0.29.0` / `1.3.0` / `9.2.1` (local) · `0.28.1` / `1.2.1` / `9.0.0` (Docker) | Async Crawler & Rate Limit/Retry | 1.3 / 2.3 |
+| `respx` / `pytest-asyncio` | `0.23.1` / `1.5.0` (dev) | Mock HTTP bất đồng bộ trong CI | 2.3 |
 | `apache/airflow` (Docker) | `2.10.4-python3.11` | Orchestration (`LocalExecutor`) | 1.3 |
 | `postgres` (Docker) | `16.6-alpine` | Airflow Metadata DB (named volume `ext4`) | 1.3 |
 | `dbt-bigquery` (`/opt/dbt_venv`) | `1.9.0` (`dbt-core 1.12.7`) | Transformation & SCD2 Snapshots (venv riêng) | 1.3 |
