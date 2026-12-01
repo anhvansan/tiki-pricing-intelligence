@@ -15,3 +15,5 @@
 | Isolated `/opt/dbt_venv` & Pinned Airflow Image | T05 / R4 | `infra/airflow/Dockerfile:1` | `tiki-airflow:2.10.4` | 1.3 |
 | LocalExecutor Stack, Memory Limits & Named Volume | T05 / T07 | `docker-compose.yml:1` | `postgres_data / airflow-scheduler` | 1.3 |
 | WSL2 Disk & Resource Baseline Report | T07 / R5 | `scripts/disk_report.sh:1` | `make disk-report` | 1.4 |
+| Tiki Public Listing API Probe | F03 / F09 / R1 | `scripts/explore_api.py:1` | `probe_all` | 2.1 |
+| Target Categories & Crawl Limits Config | R1 / ADR-004 | `config/categories.yaml:1` | `categories` | 2.1 |

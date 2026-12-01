@@ -1,0 +1,47 @@
+# Danh mục sản phẩm mục tiêu (Tiki Public Listing API)
+# Đã chốt ở Task 2.1 (2026-12-01) theo ADR-004.
+
+defaults:
+  limit: 40
+  delivery_zone: '{"city":"Hồ Chí Minh","district":"Quận 1","ward":"Phường Bến Nghé","region":"79"}'
+
+categories:
+  - category_id: "1815"
+    url_key: "thiet-bi-kts-phu-kien-so"
+    name: "Thiết Bị Số - Phụ Kiện Số"
+    tier: "hot"
+    sort_mode: "top_seller"
+    max_pages: 25
+    limit: 40
+
+  - category_id: "1520"
+    url_key: "lam-dep-suc-khoe"
+    name: "Làm Đẹp - Sức Khỏe"
+    tier: "hot"
+    sort_mode: "top_seller"
+    max_pages: 25
+    limit: 40
+
+  - category_id: "1789"
+    url_key: "dien-thoai-may-tinh-bang"
+    name: "Điện Thoại - Máy Tính Bảng"
+    tier: "standard"
+    sort_mode: "top_seller"
+    max_pages: 3
+    limit: 40
+
+  - category_id: "1846"
+    url_key: "laptop-may-vi-tinh-linh-kien"
+    name: "Laptop - Máy Vi Tính - Linh Kiện"
+    tier: "standard"
+    sort_mode: "top_seller"
+    max_pages: 25
+    limit: 40
+
+  - category_id: "1883"
+    url_key: "nha-cua-doi-song"
+    name: "Nhà Cửa - Đời Sống"
+    tier: "standard"
+    sort_mode: "top_seller"
+    max_pages: 25
+    limit: 40
