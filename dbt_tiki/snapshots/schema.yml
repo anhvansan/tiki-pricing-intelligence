@@ -26,7 +26,8 @@ snapshots:
       - name: seller_group
         tests:
           - accepted_values:
-              values: ["Tiki Trading", "Verified Store", "Marketplace"]
+              arguments:
+                values: ["Tiki Trading", "Verified Store", "Marketplace"]
       - name: dbt_scd_id
         tests:
           - not_null

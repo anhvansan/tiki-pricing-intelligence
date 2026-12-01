@@ -14,7 +14,8 @@ models:
         tests:
           - not_null
           - accepted_values:
-              values: ["1815", "1520", "1789", "1846", "1883"]
+              arguments:
+                values: ["1815", "1520", "1789", "1846", "1883"]
       - name: price
         tests:
           - not_null
@@ -25,7 +26,8 @@ models:
         tests:
           - not_null
           - accepted_values:
-              values: ["Tiki Trading", "Verified Store", "Marketplace"]
+              arguments:
+                values: ["Tiki Trading", "Verified Store", "Marketplace"]
       - name: crawled_at
         tests:
           - not_null
@@ -49,7 +51,8 @@ models:
         tests:
           - not_null
           - accepted_values:
-              values: ["1815", "1520", "1789", "1846", "1883"]
+              arguments:
+                values: ["1815", "1520", "1789", "1846", "1883"]
       - name: snapshot_date
         tests:
           - not_null

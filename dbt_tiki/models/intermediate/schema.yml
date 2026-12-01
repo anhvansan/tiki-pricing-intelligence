@@ -1,0 +1,56 @@
+version: 2
+
+models:
+  - name: int_daily_product_metrics
+    description: >
+      Daily closing metrics per product_id x snapshot_date. Computes daily_units_sold safely without
+      GREATEST(..., 0), 30-day rolling mean/std/z-score via UNIX_DATE RANGE window, and 30-day
+      median reference_price_30d via self-join + APPROX_QUANTILES.
+    columns:
+      - name: product_id
+        tests:
+          - not_null
+      - name: snapshot_date
+        tests:
+          - not_null
+      - name: category_id
+        tests:
+          - not_null
+      - name: price
+        tests:
+          - not_null
+      - name: history_days_count
+        tests:
+          - not_null
+
+  - name: int_price_change_events
+    description: "Event table emitting one row whenever a product's closing price changes vs previous snapshot."
+    columns:
+      - name: product_id
+        tests:
+          - not_null
+      - name: snapshot_date
+        tests:
+          - not_null
+      - name: direction
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["UP", "DOWN"]
+
+  - name: int_promo_periods
+    description: "Consecutive promotion windows (discount_depth >= 0.05) grouped via Gaps-and-Islands."
+    columns:
+      - name: product_id
+        tests:
+          - not_null
+      - name: promo_start_date
+        tests:
+          - not_null
+      - name: promo_end_date
+        tests:
+          - not_null
+      - name: duration_days
+        tests:
+          - not_null

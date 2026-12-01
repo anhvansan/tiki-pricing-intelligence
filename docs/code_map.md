@@ -39,3 +39,11 @@
 | Staging Crawl Telemetry View | F05 / T04 | `dbt_tiki/models/staging/stg_crawl_runs.sql:1` | `stg_crawl_runs` | 4.1 |
 | Product SCD Type 2 Snapshot (`DROPPED_OUT_OF_TOP_N`) | F05 / T04 / ADR-004 | `dbt_tiki/snapshots/snp_product.sql:1` | `snp_product` | 4.1 |
 | Seller SCD Type 2 Snapshot (`seller_group`) | F05 / T04 / ADR-004 | `dbt_tiki/snapshots/snp_seller.sql:1` | `snp_seller` | 4.1 |
+| Daily Product Metrics (RANGE 30d + Self-Join Median) | F06 / T04 / R10 | `dbt_tiki/models/intermediate/int_daily_product_metrics.sql:1` | `int_daily_product_metrics` | 4.2 |
+| Price Change Events (`LAG(price)`) | F06 / T04 | `dbt_tiki/models/intermediate/int_price_change_events.sql:1` | `int_price_change_events` | 4.2 |
+| Promotion Periods (Gaps & Islands + Fatigue Slope) | F06 / T04 | `dbt_tiki/models/intermediate/int_promo_periods.sql:1` | `int_promo_periods` | 4.2 |
+| Product SCD2 Dimension (`DROPPED_OUT_OF_TOP_N`) | F05 / ADR-004 | `dbt_tiki/models/marts/dim_product.sql:1` | `dim_product` | 4.3a |
+| Seller SCD2 Dimension (`seller_group`) | F05 / ADR-004 | `dbt_tiki/models/marts/dim_seller.sql:1` | `dim_seller` | 4.3a |
+| Daily Product Fact Table (Z-score Anomaly) | F06 / R7 | `dbt_tiki/models/marts/fct_product_daily.sql:1` | `fct_product_daily` | 4.3a |
+| Fake Promo Detection Mart (`is_fake_promo`) | F06 / R10 | `dbt_tiki/models/marts/mart_promo_quality.sql:1` | `mart_promo_quality` | 4.3a |
+| Crawl Health & SLO Summary Mart | F02 / R14 | `dbt_tiki/models/marts/mart_crawl_health.sql:1` | `mart_crawl_health` | 4.3a |
