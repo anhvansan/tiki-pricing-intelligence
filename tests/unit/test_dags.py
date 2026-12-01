@@ -106,7 +106,25 @@ class _StubPythonOperator:
         if _StubDAG._active is not None:
             _StubDAG._active.tasks[task_id] = self
 
-    def __rshift__(self, other: _StubPythonOperator) -> _StubPythonOperator:
+    def __rshift__(self, other: Any) -> Any:
+        self.downstream_ids.add(other.task_id)
+        return other
+
+
+class _StubBashOperator:
+    def __init__(
+        self,
+        *,
+        task_id: str,
+        bash_command: str,
+    ) -> None:
+        self.task_id = task_id
+        self.bash_command = bash_command
+        self.downstream_ids: set[str] = set()
+        if _StubDAG._active is not None:
+            _StubDAG._active.tasks[task_id] = self
+
+    def __rshift__(self, other: Any) -> Any:
         self.downstream_ids.add(other.task_id)
         return other
 
@@ -119,6 +137,8 @@ def _load_dag_with_stubs(dag_file: Path) -> _StubDAG:
     airflow_ops_mod = types.ModuleType("airflow.operators")
     airflow_py_mod = types.ModuleType("airflow.operators.python")
     airflow_py_mod.PythonOperator = _StubPythonOperator
+    airflow_bash_mod = types.ModuleType("airflow.operators.bash")
+    airflow_bash_mod.BashOperator = _StubBashOperator
 
     pendulum_mod = types.ModuleType("pendulum")
     pendulum_mod.datetime = lambda y, m, d, tz="UTC": datetime(y, m, d, tzinfo=ZoneInfo(tz))
@@ -128,6 +148,7 @@ def _load_dag_with_stubs(dag_file: Path) -> _StubDAG:
         "airflow": airflow_mod,
         "airflow.operators": airflow_ops_mod,
         "airflow.operators.python": airflow_py_mod,
+        "airflow.operators.bash": airflow_bash_mod,
         "pendulum": pendulum_mod,
     }
     for name, mod in injected.items():
@@ -391,13 +412,42 @@ def test_daily_dag_structure_and_rules() -> None:
     assert edges["load_bigquery_1883"] == set()
 
 
+def test_transform_dag_structure_and_rules() -> None:
+    dag_file = DAGS_DIR / "tiki_transform_dag.py"
+    source = dag_file.read_text(encoding="utf-8")
+    assert "{{ ds" not in source and "ds_nodash" not in source
+
+    dag = _load_dag_with_stubs(dag_file)
+    assert dag.dag_id == "tiki_transform_daily"
+    assert dag.schedule == "15 9 * * *"
+    assert dag.catchup is False
+    assert dag.max_active_runs == 1
+    assert str(dag.start_date.tzinfo) == "Asia/Ho_Chi_Minh"
+    assert dag.default_args["retries"] == 1
+    assert dag.default_args["retry_delay"] == timedelta(minutes=5)
+    assert dag.default_args["execution_timeout"] == timedelta(minutes=30)
+
+    expected_tasks = {"dbt_source_freshness", "dbt_snapshot", "dbt_build_mvp"}
+    assert set(dag.tasks.keys()) == expected_tasks
+
+    edges = {tid: t.downstream_ids for tid, t in dag.tasks.items()}
+    assert not _has_cycle(edges)
+    assert edges["dbt_source_freshness"] == {"dbt_snapshot"}
+    assert edges["dbt_snapshot"] == {"dbt_build_mvp"}
+    assert edges["dbt_build_mvp"] == set()
+
+    for task in dag.tasks.values():
+        assert "/opt/dbt_venv/bin/dbt" in task.bash_command
+
+
 @pytest.mark.skipif(not HAS_AIRFLOW, reason="apache-airflow is installed inside Docker container")
 def test_airflow_dagbag_imports_cleanly() -> None:
     from airflow.models import DagBag
 
     dagbag = DagBag(dag_folder=str(DAGS_DIR), include_examples=False)
     assert dagbag.import_errors == {}
-    assert {"tiki_ingest_hot", "tiki_ingest_daily"}.issubset(set(dagbag.dags.keys()))
-    for dag_id in ("tiki_ingest_hot", "tiki_ingest_daily"):
+    expected_dags = {"tiki_ingest_hot", "tiki_ingest_daily", "tiki_transform_daily"}
+    assert expected_dags.issubset(set(dagbag.dags.keys()))
+    for dag_id in expected_dags:
         dag = dagbag.get_dag(dag_id)
         assert dag.catchup is False

@@ -47,3 +47,4 @@
 | Daily Product Fact Table (Z-score Anomaly) | F06 / R7 | `dbt_tiki/models/marts/fct_product_daily.sql:1` | `fct_product_daily` | 4.3a |
 | Fake Promo Detection Mart (`is_fake_promo`) | F06 / R10 | `dbt_tiki/models/marts/mart_promo_quality.sql:1` | `mart_promo_quality` | 4.3a |
 | Crawl Health & SLO Summary Mart | F02 / R14 | `dbt_tiki/models/marts/mart_crawl_health.sql:1` | `mart_crawl_health` | 4.3a |
+| Daily dbt Transform DAG (`/opt/dbt_venv`) | T04 / T05 | `dags/tiki_transform_dag.py:23` | `tiki_transform_daily` | 5.1b |
