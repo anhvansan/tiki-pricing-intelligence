@@ -12,3 +12,5 @@
 | Shell Script LF Line Ending | T07 | `.gitattributes:1` | `*.sh text eol=lf` | 1.1 |
 | GCS & BigQuery Region Alignment | F04 / T03 | `scripts/check_gcp_connection.py:26` | `regions_match` | 1.2 |
 | GCP Connectivity & Dataset Check | T03 | `scripts/check_gcp_connection.py:39` | `run_gcp_check` | 1.2 |
+| Isolated `/opt/dbt_venv` & Pinned Airflow Image | T05 / R4 | `infra/airflow/Dockerfile:1` | `tiki-airflow:2.10.4` | 1.3 |
+| LocalExecutor Stack, Memory Limits & Named Volume | T05 / T07 | `docker-compose.yml:1` | `postgres_data / airflow-scheduler` | 1.3 |

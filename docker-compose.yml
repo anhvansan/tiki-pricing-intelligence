@@ -1,0 +1,121 @@
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+x-airflow-common: &airflow-common
+  image: tiki-airflow:2.10.4
+  build:
+    context: .
+    dockerfile: infra/airflow/Dockerfile
+  env_file:
+    - .env
+  environment:
+    AIRFLOW__CORE__EXECUTOR: LocalExecutor
+    AIRFLOW__CORE__PARALLELISM: "4"
+    AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "true"
+    AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+    AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://airflow:airflow@postgres/airflow
+    AIRFLOW__WEBSERVER__SECRET_KEY: tiki-local-dev-secret-key
+    PYTHONPATH: /opt/airflow
+    GOOGLE_APPLICATION_CREDENTIALS: /opt/airflow/secrets/gcp_sa.json
+  volumes:
+    - ./dags:/opt/airflow/dags
+    - ./src:/opt/airflow/src
+    - ./config:/opt/airflow/config
+    - ./dbt_tiki:/opt/airflow/dbt_tiki
+    - ./secrets:/opt/airflow/secrets:ro
+    - ${DATA_ROOT:-/mnt/d/docker_data/tiki_intel}/logs:/opt/airflow/logs
+    - ${DATA_ROOT:-/mnt/d/docker_data/tiki_intel}/raw:/opt/airflow/data/raw
+    - ${DATA_ROOT:-/mnt/d/docker_data/tiki_intel}/processed:/opt/airflow/data/processed
+  logging: *default-logging
+
+services:
+  postgres:
+    image: postgres:16.6-alpine
+    profiles:
+      - core
+    mem_limit: 384m
+    environment:
+      POSTGRES_USER: airflow
+      POSTGRES_PASSWORD: airflow
+      POSTGRES_DB: airflow
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "airflow"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+    logging: *default-logging
+
+  airflow-init:
+    <<: *airflow-common
+    profiles:
+      - core
+    mem_limit: 1024m
+    entrypoint: /bin/bash
+    command:
+      - -c
+      - >
+        airflow db migrate &&
+        airflow users create
+        --username admin
+        --firstname Admin
+        --lastname User
+        --role Admin
+        --email admin@example.com
+        --password admin || true
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: "no"
+
+  airflow-webserver:
+    <<: *airflow-common
+    profiles:
+      - core
+    mem_limit: 1024m
+    ports:
+      - "127.0.0.1:8080:8080"
+    command: webserver --workers 2
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "http://localhost:8080/health"]
+      interval: 15s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+    depends_on:
+      postgres:
+        condition: service_healthy
+      airflow-init:
+        condition: service_completed_successfully
+    restart: unless-stopped
+
+  airflow-scheduler:
+    <<: *airflow-common
+    profiles:
+      - core
+    mem_limit: 1536m
+    command: scheduler
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          'airflow jobs check --job-type SchedulerJob --hostname "$${HOSTNAME}"',
+        ]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+    depends_on:
+      postgres:
+        condition: service_healthy
+      airflow-init:
+        condition: service_completed_successfully
+    restart: unless-stopped
+
+volumes:
+  postgres_data: {}
