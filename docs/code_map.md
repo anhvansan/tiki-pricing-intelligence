@@ -29,3 +29,4 @@
 | Idempotent Multi-Layer GCS Uploader | F01 / F04 / T03 | `src/loader/gcs_uploader.py:37` | `GCSUploader / process_and_upload_partition` | 3.1 |
 | Transactional Stage-and-Swap SQL | F01 / T03 | `src/loader/bq_loader.py:139` | `build_stage_swap_sql` | 3.2 |
 | BigQuery Batch Parquet & Ops Loader | F01 / F04 / T03 | `src/loader/bq_loader.py:242` | `BigQueryLoader` | 3.2 |
+| BigQuery Partition & Cluster Cost Benchmark | F04 / T03 | `scripts/bq_cost_benchmark.py:130` | `run_benchmark` | 3.3 |

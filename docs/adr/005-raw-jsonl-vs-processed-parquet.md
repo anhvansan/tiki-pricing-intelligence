@@ -19,6 +19,7 @@ API Tiki Public Listing có thể thay đổi cấu trúc âm thầm (Schema Dri
   - `raw=112` ➔ `valid=112` ➔ `dedup=112` ➔ `rejected=0` ➔ `drift=0`.
   - File `listings.parquet` có đúng `29` cột với schema tường minh; cột `seller_type` (100% `null` trong thực tế) vẫn giữ nguyên kiểu `string` thay vì bị suy diễn thành `null`.
   - Unit test `tests/unit/test_parquet_writer.py` kiểm chứng schema khớp 100% ngay cả khi bảng rỗng (`0` dòng) hoặc các cột nullable toàn `None`, đồng thời cô lập chính xác 3 lỗi (`missing_id`, `negative_price`, `corrupt_json`) sang `rejected_*.jsonl.gz`.
+- Benchmark BigQuery tại `scripts/bq_cost_benchmark.py` (`docs/benchmarks/bq_optimization.md`, Task 3.3): xác nhận `tiki_raw.raw_listings` có `PARTITION BY snapshot_date` + `CLUSTER BY category_id, brand_name`. Trên dữ liệu 1 ngày (`4,108` dòng) giảm `0.02%` (`656,901 B` ➔ `656,792 B`) do chỉ có 1 partition nhỏ; trên mô hình 30 ngày (`123,240` dòng) giảm **`96.67%`** (`19,707,030 B` ➔ `656,792 B`).
 
 ## Quyết định & Hệ quả
 - **Chọn Phương án B:**
