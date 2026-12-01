@@ -13,6 +13,8 @@
 | `pyarrow` | `25.0.1` | Xuất Parquet chuẩn schema | 1.1 (local) |
 | `scikit-learn` | `1.9.0` | Phân cụm chiến lược giá (P4) | 1.1 (local) |
 | `streamlit` | `1.67.0` | Dashboard Serving Layer | 1.1 (local) |
+| `google-cloud-storage` | `3.17.2` | Upload/quản lý dữ liệu Raw, Processed, DLQ trên GCS | 1.2 |
+| `google-cloud-bigquery` | `3.47.0` | Truy vấn & Load Parquet từ GCS vào BigQuery | 1.2 |
 | `sqlfluff` | `TBD` | Lint SQL dialect `bigquery` (đã cấu hình trong `pyproject.toml`) | 4.1 / 7.1 |
 | `httpx` / `aiolimiter` / `tenacity` / `respx` | `TBD` | Async Crawler & HTTP mock | 2.3 |
 | `apache/airflow` (Docker) | `TBD` | Orchestration (`LocalExecutor`) | 1.3 |

@@ -10,3 +10,5 @@
 | Lint, Test & SQLFluff Config | T08 | `pyproject.toml:1` | `tool.ruff / tool.pytest / tool.sqlfluff` | 1.1 |
 | Git Secrets & Fixture Whitelist | T08 / R6 | `.gitignore:1` | `.env / secrets/ / *.json` | 1.1 |
 | Shell Script LF Line Ending | T07 | `.gitattributes:1` | `*.sh text eol=lf` | 1.1 |
+| GCS & BigQuery Region Alignment | F04 / T03 | `scripts/check_gcp_connection.py:26` | `regions_match` | 1.2 |
+| GCP Connectivity & Dataset Check | T03 | `scripts/check_gcp_connection.py:39` | `run_gcp_check` | 1.2 |
