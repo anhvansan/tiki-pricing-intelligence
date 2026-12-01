@@ -10,7 +10,7 @@
 | `PyYAML` | `6.0.3` | Đọc file cấu hình `config/*.yaml` | 1.1 |
 | `pytest` | `9.1.1` | Chạy unit & integration test | 1.1 |
 | `ruff` | `0.17.5` | Lint & format code Python | 1.1 |
-| `pyarrow` | `25.0.1` | Xuất Parquet chuẩn schema | 1.1 (local) |
+| `pyarrow` | `25.0.1` | Xuất Parquet chuẩn schema (`snappy`) | 1.1 (local) / 3.1 |
 | `scikit-learn` | `1.9.0` | Phân cụm chiến lược giá (P4) | 1.1 (local) |
 | `streamlit` | `1.67.0` | Dashboard Serving Layer | 1.1 (local) |
 | `google-cloud-storage` | `3.17.2` | Upload/quản lý dữ liệu Raw, Processed, DLQ trên GCS | 1.2 |

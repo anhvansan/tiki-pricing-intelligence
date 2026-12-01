@@ -24,3 +24,6 @@
 | Idempotent Raw JSONL.gz Partition Writer | F01 / R9 | `src/crawler/parser.py:98` | `write_jsonl_gz` | 2.3 |
 | Rate Limit, Retry & Circuit Breaker | F02 / T01 | `src/crawler/client.py:207` | `TikiAsyncClient.fetch_page` | 2.3 |
 | Async Crawl CLI Runner | F01 / F02 | `src/crawler/run.py:40` | `run_crawl` | 2.3 |
+| Strict PyArrow Parquet Schema (`v1`) | F03 / F04 / T02 | `src/loader/parquet_writer.py:18` | `TIKI_LISTING_V1_ARROW_SCHEMA` | 3.1 |
+| Validate, Dedup, DLQ & Parquet Partition Processor | F01 / F03 / T02 | `src/loader/parquet_writer.py:165` | `process_raw_partition` | 3.1 |
+| Idempotent Multi-Layer GCS Uploader | F01 / F04 / T03 | `src/loader/gcs_uploader.py:37` | `GCSUploader / process_and_upload_partition` | 3.1 |
