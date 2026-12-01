@@ -30,3 +30,6 @@
 | Transactional Stage-and-Swap SQL | F01 / T03 | `src/loader/bq_loader.py:139` | `build_stage_swap_sql` | 3.2 |
 | BigQuery Batch Parquet & Ops Loader | F01 / F04 / T03 | `src/loader/bq_loader.py:242` | `BigQueryLoader` | 3.2 |
 | BigQuery Partition & Cluster Cost Benchmark | F04 / T03 | `scripts/bq_cost_benchmark.py:130` | `run_benchmark` | 3.3 |
+| Reusable Airflow Ingest Task Callables | F01 / R8 / R9 | `src/loader/ingest_tasks.py:25` | `resolve_hot_run_slot / task_crawl_category / task_validate_and_upload_gcs / task_load_bigquery` | 5.1a |
+| Hot Categories Ingest DAG (4x/day VN) | T05 / R8 | `dags/tiki_ingest_hot_dag.py:45` | `tiki_ingest_hot` | 5.1a |
+| Standard Categories Daily Ingest DAG | T05 / R8 | `dags/tiki_ingest_daily_dag.py:45` | `tiki_ingest_daily` | 5.1a |

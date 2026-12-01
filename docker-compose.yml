@@ -19,6 +19,7 @@ x-airflow-common: &airflow-common
     AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://airflow:airflow@postgres/airflow
     AIRFLOW__WEBSERVER__SECRET_KEY: tiki-local-dev-secret-key
     PYTHONPATH: /opt/airflow
+    DATA_ROOT: /opt/airflow/data
     GOOGLE_APPLICATION_CREDENTIALS: /opt/airflow/secrets/gcp_sa.json
   volumes:
     - ./dags:/opt/airflow/dags
@@ -29,6 +30,8 @@ x-airflow-common: &airflow-common
     - ${DATA_ROOT:-/mnt/d/docker_data/tiki_intel}/logs:/opt/airflow/logs
     - ${DATA_ROOT:-/mnt/d/docker_data/tiki_intel}/raw:/opt/airflow/data/raw
     - ${DATA_ROOT:-/mnt/d/docker_data/tiki_intel}/processed:/opt/airflow/data/processed
+    - ${DATA_ROOT:-/mnt/d/docker_data/tiki_intel}/rejected:/opt/airflow/data/rejected
+    - ${DATA_ROOT:-/mnt/d/docker_data/tiki_intel}/ops:/opt/airflow/data/ops
   logging: *default-logging
 
 services:
