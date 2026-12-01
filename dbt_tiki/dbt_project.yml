@@ -1,0 +1,32 @@
+name: "tiki_price_intelligence"
+version: "0.1.0"
+config-version: 2
+
+profile: "tiki_bigquery"
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  tiki_price_intelligence:
+    staging:
+      +materialized: view
+      +schema: staging
+    intermediate:
+      +materialized: table
+      +schema: intermediate
+    marts:
+      +materialized: table
+      +schema: marts
+
+snapshots:
+  tiki_price_intelligence:
+    +target_schema: "{{ env_var('BQ_DATASET_PREFIX', 'tiki_dev') }}_intermediate"

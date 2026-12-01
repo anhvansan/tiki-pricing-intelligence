@@ -1,0 +1,24 @@
+version: 2
+
+sources:
+  - name: tiki_raw
+    description: "Raw BigQuery dataset loaded idempotently from GCS processed Parquet & ops artifacts."
+    database: "{{ env_var('GCP_PROJECT_ID') }}"
+    schema: "{{ env_var('BQ_RAW_DATASET', 'tiki_raw') }}"
+    tables:
+      - name: raw_listings
+        description: "Partitioned & clustered listing snapshots from Tiki Public Listing API."
+        loaded_at_field: crawled_at
+        freshness:
+          warn_after: {count: 24, period: hour}
+          error_after: {count: 48, period: hour}
+      - name: ops_crawl_run
+        description: "Per-category crawl run metadata, HTTP coverage, and DLQ/drift counts."
+        loaded_at_field: crawled_at
+        freshness:
+          warn_after: {count: 24, period: hour}
+          error_after: {count: 48, period: hour}
+      - name: ops_rejected_records
+        description: "Dead Letter Queue records failing Pydantic tiki_listing.v1 contract."
+      - name: ops_schema_drift
+        description: "Schema drift reports comparing API JSON keys/types against v1 contract."

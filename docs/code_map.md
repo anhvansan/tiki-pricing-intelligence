@@ -33,3 +33,9 @@
 | Reusable Airflow Ingest Task Callables | F01 / R8 / R9 | `src/loader/ingest_tasks.py:25` | `resolve_hot_run_slot / task_crawl_category / task_validate_and_upload_gcs / task_load_bigquery` | 5.1a |
 | Hot Categories Ingest DAG (4x/day VN) | T05 / R8 | `dags/tiki_ingest_hot_dag.py:45` | `tiki_ingest_hot` | 5.1a |
 | Standard Categories Daily Ingest DAG | T05 / R8 | `dags/tiki_ingest_daily_dag.py:45` | `tiki_ingest_daily` | 5.1a |
+| dbt BigQuery Profile & Env Config | T04 / R6 | `dbt_tiki/profiles.yml:1` | `tiki_bigquery` | 4.1 |
+| Custom BigQuery Schema Naming Macro | T04 | `dbt_tiki/macros/generate_schema_name.sql:1` | `generate_schema_name` | 4.1 |
+| Staging Listings View (ADR-004) | F05 / T04 / ADR-004 | `dbt_tiki/models/staging/stg_listings.sql:1` | `stg_listings` | 4.1 |
+| Staging Crawl Telemetry View | F05 / T04 | `dbt_tiki/models/staging/stg_crawl_runs.sql:1` | `stg_crawl_runs` | 4.1 |
+| Product SCD Type 2 Snapshot (`DROPPED_OUT_OF_TOP_N`) | F05 / T04 / ADR-004 | `dbt_tiki/snapshots/snp_product.sql:1` | `snp_product` | 4.1 |
+| Seller SCD Type 2 Snapshot (`seller_group`) | F05 / T04 / ADR-004 | `dbt_tiki/snapshots/snp_seller.sql:1` | `snp_seller` | 4.1 |

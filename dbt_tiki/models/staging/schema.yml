@@ -1,0 +1,61 @@
+version: 2
+
+models:
+  - name: stg_listings
+    description: >
+      Cleaned staging view of Tiki product listings. Uses `original_price` as reference list price,
+      canonicalizes `seller_group` (`Tiki Trading` / `Verified Store` / `Marketplace`), and marks
+      Top-1,000 truncated categories (`is_top_n_truncated_category`) per ADR-004.
+    columns:
+      - name: product_id
+        tests:
+          - not_null
+      - name: category_id
+        tests:
+          - not_null
+          - accepted_values:
+              values: ["1815", "1520", "1789", "1846", "1883"]
+      - name: price
+        tests:
+          - not_null
+      - name: original_price
+        tests:
+          - not_null
+      - name: seller_group
+        tests:
+          - not_null
+          - accepted_values:
+              values: ["Tiki Trading", "Verified Store", "Marketplace"]
+      - name: crawled_at
+        tests:
+          - not_null
+      - name: snapshot_date
+        tests:
+          - not_null
+      - name: run_slot
+        tests:
+          - not_null
+      - name: price_promo_hash
+        tests:
+          - not_null
+
+  - name: stg_crawl_runs
+    description: "Cleaned staging view of per-category crawl execution telemetry and SLO metrics."
+    columns:
+      - name: run_id
+        tests:
+          - not_null
+      - name: category_id
+        tests:
+          - not_null
+          - accepted_values:
+              values: ["1815", "1520", "1789", "1846", "1883"]
+      - name: snapshot_date
+        tests:
+          - not_null
+      - name: run_slot
+        tests:
+          - not_null
+      - name: crawled_at
+        tests:
+          - not_null

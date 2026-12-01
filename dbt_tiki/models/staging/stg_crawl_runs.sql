@@ -1,0 +1,51 @@
+with source_runs as (
+    select
+        nullif(trim(run_id), '') as run_id,
+        nullif(trim(category_id), '') as category_id,
+        nullif(trim(category_name), '') as category_name,
+        nullif(trim(url_key), '') as url_key,
+        nullif(trim(sort_mode), '') as sort_mode,
+        nullif(trim(run_slot), '') as run_slot,
+        crawled_at,
+        snapshot_date,
+        pages_requested,
+        pages_succeeded,
+        pages_failed,
+        avg_latency_ms,
+        paging_total,
+        expected_items,
+        items_collected,
+        unique_product_ids,
+        coverage_rate,
+        coalesce(circuit_breaker_tripped, false) as circuit_breaker_tripped,
+        coalesce(rejected_count, 0) as rejected_count,
+        coalesce(drift_count, 0) as drift_count,
+        loaded_at
+    from {{ source('tiki_raw', 'ops_crawl_run') }}
+)
+
+select
+    run_id,
+    category_id,
+    category_name,
+    url_key,
+    sort_mode,
+    run_slot,
+    crawled_at,
+    snapshot_date,
+    pages_requested,
+    pages_succeeded,
+    pages_failed,
+    safe_divide(pages_succeeded, pages_requested) as page_success_rate,
+    avg_latency_ms,
+    paging_total,
+    expected_items,
+    items_collected,
+    unique_product_ids,
+    coverage_rate,
+    circuit_breaker_tripped,
+    rejected_count,
+    safe_divide(rejected_count, items_collected + rejected_count) as dlq_rate,
+    drift_count,
+    loaded_at
+from source_runs

@@ -1,0 +1,33 @@
+version: 2
+
+snapshots:
+  - name: snp_product
+    description: >
+      SCD Type 2 snapshot tracking product attributes (`name`, `brand_name`, `primary_category_path`,
+      `origin`, `availability`, `is_top_n_truncated_category`). Per ADR-004, `invalidate_hard_deletes`
+      closes rows missing from the latest snapshot so downstream `dim_product` can label truncated
+      categories (`1815`, `1520`, `1846`, `1883`) as `DROPPED_OUT_OF_TOP_N`.
+    columns:
+      - name: product_id
+        tests:
+          - not_null
+      - name: dbt_scd_id
+        tests:
+          - not_null
+          - unique
+
+  - name: snp_seller
+    description: >
+      SCD Type 2 snapshot tracking seller attributes (`seller_type`, `tiki_verified`, `seller_group`).
+    columns:
+      - name: seller_id
+        tests:
+          - not_null
+      - name: seller_group
+        tests:
+          - accepted_values:
+              values: ["Tiki Trading", "Verified Store", "Marketplace"]
+      - name: dbt_scd_id
+        tests:
+          - not_null
+          - unique

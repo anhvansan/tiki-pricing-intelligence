@@ -1,0 +1,13 @@
+tiki_bigquery:
+  target: dev
+  outputs:
+    dev:
+      type: bigquery
+      method: service-account
+      project: "{{ env_var('GCP_PROJECT_ID') }}"
+      dataset: "{{ env_var('BQ_DATASET_PREFIX', 'tiki_dev') }}"
+      location: "{{ env_var('BQ_LOCATION', 'asia-southeast1') }}"
+      keyfile: "{{ env_var('GOOGLE_APPLICATION_CREDENTIALS', '/opt/airflow/secrets/gcp_sa.json') }}"
+      threads: 2
+      timeout_seconds: 300
+      priority: interactive
