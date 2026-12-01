@@ -17,3 +17,6 @@
 | WSL2 Disk & Resource Baseline Report | T07 / R5 | `scripts/disk_report.sh:1` | `make disk-report` | 1.4 |
 | Tiki Public Listing API Probe | F03 / F09 / R1 | `scripts/explore_api.py:1` | `probe_all` | 2.1 |
 | Target Categories & Crawl Limits Config | R1 / ADR-004 | `config/categories.yaml:1` | `categories` | 2.1 |
+| Price & Promo SHA-256 Hashing | F03 / R12 | `src/common/hashing.py:8` | `compute_price_promo_hash` | 2.2 |
+| Data Contract & DLQ Validation | F03 / T02 | `src/crawler/validator.py:209` | `validate_listings` | 2.2 |
+| Schema Drift Detector | F03 / T02 | `src/crawler/drift.py:90` | `detect_schema_drift` | 2.2 |
