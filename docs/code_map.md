@@ -47,4 +47,8 @@
 | Daily Product Fact Table (Z-score Anomaly) | F06 / R7 | `dbt_tiki/models/marts/fct_product_daily.sql:1` | `fct_product_daily` | 4.3a |
 | Fake Promo Detection Mart (`is_fake_promo`) | F06 / R10 | `dbt_tiki/models/marts/mart_promo_quality.sql:1` | `mart_promo_quality` | 4.3a |
 | Crawl Health & SLO Summary Mart | F02 / R14 | `dbt_tiki/models/marts/mart_crawl_health.sql:1` | `mart_crawl_health` | 4.3a |
+| Price & Discount Bounds Singular Test | F09 / T04 | `dbt_tiki/tests/assert_fct_product_daily_price_and_discount_bounds.sql:1` | `assert_fct_product_daily_price_and_discount_bounds` | 4.4 |
+| Staging-to-Fact SKU Count Reconciliation Test | F09 / R13 | `dbt_tiki/tests/assert_reconcile_fct_vs_stg_product_counts.sql:1` | `assert_reconcile_fct_vs_stg_product_counts` | 4.4 |
+| SCD2 Single Current Row Singular Test | F05 / F09 | `dbt_tiki/tests/assert_scd2_single_current_row.sql:1` | `assert_scd2_single_current_row` | 4.4 |
+| Fake Promo Insufficient History Guard Test | F09 / R10 | `dbt_tiki/tests/assert_fake_promo_null_when_insufficient_history.sql:1` | `assert_fake_promo_null_when_insufficient_history` | 4.4 |
 | Daily dbt Transform DAG (`/opt/dbt_venv`) | T04 / T05 | `dags/tiki_transform_dag.py:23` | `tiki_transform_daily` | 5.1b |

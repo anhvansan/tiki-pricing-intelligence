@@ -30,8 +30,7 @@ class Settings(BaseSettings):
     bq_location: str = "asia-southeast1"
     bq_dataset_prefix: str = "tiki_dev"
     tiki_delivery_zone: str = '{"city":"Hồ Chí Minh","district":"Quận 1"}'
-    telegram_bot_token: SecretStr | None = Field(default=None)
-    telegram_chat_id: str | None = None
+    discord_webhook_url: SecretStr | None = Field(default=None)
     alert_dry_run: bool = True
 
     @property

@@ -17,7 +17,7 @@ def test_settings_defaults_without_env_file() -> None:
     assert settings.gcp_project_id == "tiki-price-intel-dev"
     assert settings.bq_location == "asia-southeast1"
     assert settings.alert_dry_run is True
-    assert settings.telegram_bot_token is None
+    assert settings.discord_webhook_url is None
     assert settings.bq_datasets == {
         "raw": "tiki_dev_raw",
         "staging": "tiki_dev_staging",
@@ -30,7 +30,10 @@ def test_settings_env_override_and_secret_masking(monkeypatch: pytest.MonkeyPatc
     """Environment variables should override defaults and mask sensitive tokens."""
     monkeypatch.setenv("GCP_PROJECT_ID", "tiki-prod-123")
     monkeypatch.setenv("BQ_DATASET_PREFIX", "tiki_prod")
-    monkeypatch.setenv("TELEGRAM_BOT_TOKEN", "12345:super-secret-token")
+    monkeypatch.setenv(
+        "DISCORD_WEBHOOK_URL",
+        "https://discord.com/api/webhooks/12345/super-secret-webhook",
+    )
     monkeypatch.setenv("ALERT_DRY_RUN", "false")
 
     settings = Settings(_env_file=None)
@@ -38,17 +41,22 @@ def test_settings_env_override_and_secret_masking(monkeypatch: pytest.MonkeyPatc
     assert settings.gcp_project_id == "tiki-prod-123"
     assert settings.bq_datasets["marts"] == "tiki_prod_marts"
     assert settings.alert_dry_run is False
-    assert settings.telegram_bot_token is not None
-    assert settings.telegram_bot_token.get_secret_value() == "12345:super-secret-token"
-    assert "super-secret-token" not in repr(settings)
-    assert "super-secret-token" not in str(settings)
+    assert settings.discord_webhook_url is not None
+    assert (
+        settings.discord_webhook_url.get_secret_value()
+        == "https://discord.com/api/webhooks/12345/super-secret-webhook"
+    )
+    assert "super-secret-webhook" not in repr(settings)
+    assert "super-secret-webhook" not in str(settings)
 
 
 def test_settings_reads_dotenv_file(tmp_path: Path) -> None:
     """Settings should load values from a provided `.env` file."""
     env_file = tmp_path / ".env"
     env_file.write_text(
-        "GCS_BUCKET_NAME=custom-bucket\nBQ_LOCATION=US\nTELEGRAM_CHAT_ID=-100999\n",
+        "GCS_BUCKET_NAME=custom-bucket\n"
+        "BQ_LOCATION=US\n"
+        "DISCORD_WEBHOOK_URL=https://discord.com/api/webhooks/999/abc\n",
         encoding="utf-8",
     )
 
@@ -56,7 +64,11 @@ def test_settings_reads_dotenv_file(tmp_path: Path) -> None:
 
     assert settings.gcs_bucket_name == "custom-bucket"
     assert settings.bq_location == "US"
-    assert settings.telegram_chat_id == "-100999"
+    assert settings.discord_webhook_url is not None
+    assert (
+        settings.discord_webhook_url.get_secret_value()
+        == "https://discord.com/api/webhooks/999/abc"
+    )
 
 
 def test_get_settings_is_cached() -> None:
