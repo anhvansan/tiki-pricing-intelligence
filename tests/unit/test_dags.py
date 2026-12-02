@@ -427,17 +427,23 @@ def test_transform_dag_structure_and_rules() -> None:
     assert dag.default_args["retry_delay"] == timedelta(minutes=5)
     assert dag.default_args["execution_timeout"] == timedelta(minutes=30)
 
-    expected_tasks = {"dbt_source_freshness", "dbt_snapshot", "dbt_build_mvp"}
+    expected_tasks = {
+        "dbt_source_freshness",
+        "dbt_snapshot",
+        "dbt_build_mvp",
+        "send_discord_alerts",
+    }
     assert set(dag.tasks.keys()) == expected_tasks
 
     edges = {tid: t.downstream_ids for tid, t in dag.tasks.items()}
     assert not _has_cycle(edges)
     assert edges["dbt_source_freshness"] == {"dbt_snapshot"}
     assert edges["dbt_snapshot"] == {"dbt_build_mvp"}
-    assert edges["dbt_build_mvp"] == set()
+    assert edges["dbt_build_mvp"] == {"send_discord_alerts"}
+    assert edges["send_discord_alerts"] == set()
 
-    for task in dag.tasks.values():
-        assert "/opt/dbt_venv/bin/dbt" in task.bash_command
+    for tid in ("dbt_source_freshness", "dbt_snapshot", "dbt_build_mvp"):
+        assert "/opt/dbt_venv/bin/dbt" in dag.tasks[tid].bash_command
 
 
 @pytest.mark.skipif(not HAS_AIRFLOW, reason="apache-airflow is installed inside Docker container")

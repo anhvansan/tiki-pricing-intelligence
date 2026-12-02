@@ -1,0 +1,11 @@
+# Operational & Pricing Anomaly Alerting Configuration (Task 5.2)
+
+thresholds:
+  low_coverage_rate: 0.90
+  high_dlq_rate: 0.02
+  schema_drift_count: 0
+  pricing_error_zscore: -2.5
+  fake_promo_top_n: 5
+
+anti_spam:
+  cooldown_hours: 6

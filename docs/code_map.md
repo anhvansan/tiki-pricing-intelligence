@@ -52,3 +52,7 @@
 | SCD2 Single Current Row Singular Test | F05 / F09 | `dbt_tiki/tests/assert_scd2_single_current_row.sql:1` | `assert_scd2_single_current_row` | 4.4 |
 | Fake Promo Insufficient History Guard Test | F09 / R10 | `dbt_tiki/tests/assert_fake_promo_null_when_insufficient_history.sql:1` | `assert_fake_promo_null_when_insufficient_history` | 4.4 |
 | Daily dbt Transform DAG (`/opt/dbt_venv`) | T04 / T05 | `dags/tiki_transform_dag.py:23` | `tiki_transform_daily` | 5.1b |
+| Alert Thresholds & Cooldown Config | R6 / ADR-008 | `config/alerts.yaml:1` | `thresholds / anti_spam` | 5.2 |
+| Alert Rules & Colored Discord Embeds | F06 / ADR-008 | `src/alerting/rules.py:26` | `evaluate_crawl_health / evaluate_pricing_anomalies / evaluate_fake_promos / format_discord_embed` | 5.2 |
+| Anti-Spam Alert State Store (JSON) | F01 / ADR-008 | `src/alerting/state.py:12` | `AlertStateStore` | 5.2 |
+| Discord Webhook Client & BQ Runner | R6 / ADR-008 | `src/alerting/discord.py:34` | `DiscordWebhookClient / dispatch_alerts / run_alerts` | 5.2 |
