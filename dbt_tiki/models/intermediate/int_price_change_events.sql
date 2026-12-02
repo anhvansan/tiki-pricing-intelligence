@@ -42,6 +42,7 @@ select
     seller_group,
     snapshot_date,
     prev_snapshot_date,
+    date_diff(snapshot_date, prev_snapshot_date, day) as gap_days,
     prev_price,
     new_price,
     new_price - prev_price as price_change_vnd,

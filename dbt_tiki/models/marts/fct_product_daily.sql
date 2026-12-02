@@ -31,6 +31,7 @@ select
     is_price_anomaly_raw,
     is_flash_deal,
     quantity_sold_value,
+    gap_days,
     daily_units_sold,
     is_sales_anomaly,
     rating_average,
@@ -41,7 +42,11 @@ select
     price_mean_30d,
     price_std_30d,
     price_zscore_30d,
-    (price_zscore_30d is not null and price_zscore_30d < -2.5) as is_pricing_error_anomaly,
+    (
+        has_sufficient_history
+        and price_zscore_30d is not null
+        and price_zscore_30d < -2.5
+    ) as is_pricing_error_anomaly,
     reference_price_30d,
     history_days_count,
     has_sufficient_history,

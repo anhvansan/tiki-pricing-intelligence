@@ -22,6 +22,7 @@ select
     original_price,
     discount_rate,
     discount_depth,
+    (discount_depth >= 0.10) as is_promo_listed,
     is_flash_deal,
     reference_price_30d,
     history_days_count,

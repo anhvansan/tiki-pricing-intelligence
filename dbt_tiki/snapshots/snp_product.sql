@@ -34,6 +34,13 @@ select
     crawled_at,
     snapshot_date
 from {{ ref('stg_listings') }}
-qualify row_number() over (partition by product_id order by crawled_at desc) = 1
+where snapshot_date = (
+    select max(snapshot_date)
+    from {{ ref('stg_listings') }}
+)
+qualify row_number() over (
+    partition by product_id
+    order by crawled_at desc, category_id asc, position asc
+) = 1
 
 {% endsnapshot %}

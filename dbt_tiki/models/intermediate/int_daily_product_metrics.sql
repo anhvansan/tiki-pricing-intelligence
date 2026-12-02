@@ -46,7 +46,7 @@ with daily_closing as (
     from {{ ref('stg_listings') }}
     qualify row_number() over (
         partition by product_id, snapshot_date
-        order by crawled_at desc
+        order by crawled_at desc, category_id asc, position asc
     ) = 1
 ),
 
@@ -110,8 +110,10 @@ select
     w.quantity_sold_value,
     w.prev_quantity_sold,
     w.prev_snapshot_date,
+    date_diff(w.snapshot_date, w.prev_snapshot_date, day) as gap_days,
     case
         when w.quantity_sold_value is null or w.prev_quantity_sold is null then null
+        when date_diff(w.snapshot_date, w.prev_snapshot_date, day) != 1 then null
         when w.quantity_sold_value < w.prev_quantity_sold then null
         else w.quantity_sold_value - w.prev_quantity_sold
     end as daily_units_sold,
