@@ -12,7 +12,9 @@
 | `ruff` | `0.17.5` | Lint & format code Python | 1.1 |
 | `pyarrow` | `25.0.1` | Xuất Parquet chuẩn schema (`snappy`) | 1.1 (local) / 3.1 |
 | `scikit-learn` | `1.9.0` | Phân cụm chiến lược giá (P4) | 1.1 (local) |
-| `streamlit` | `1.67.0` | Dashboard Serving Layer | 1.1 (local) |
+| `streamlit` | `1.67.0` (local) / `1.44.1` (Docker `python:3.11.11-slim`) | Dashboard Serving Layer (`--profile ui`) | 1.1 / 6.1 |
+| `altair` | `6.3.0` (local) / `5.5.0` (Docker) | Biểu đồ tương tác tích hợp sẵn trong Streamlit | 6.1 |
+| `pandas` | `3.0.1` (local) / `2.2.3` (Docker) | Biến đổi DataFrame hiển thị & tổng hợp KPI | 6.1 |
 | `google-cloud-storage` | `3.17.2` | Upload/quản lý dữ liệu Raw, Processed, DLQ trên GCS | 1.2 |
 | `google-cloud-bigquery` | `3.47.0` | Truy vấn & Load Parquet từ GCS vào BigQuery | 1.2 |
 | `sqlfluff` | `TBD` | Lint SQL dialect `bigquery` (đã cấu hình trong `pyproject.toml`) | 4.1 / 7.1 |

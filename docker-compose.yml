@@ -120,5 +120,28 @@ services:
         condition: service_completed_successfully
     restart: unless-stopped
 
+  streamlit:
+    image: tiki-streamlit:1.44.1
+    build:
+      context: .
+      dockerfile: infra/streamlit/Dockerfile
+    profiles:
+      - ui
+    mem_limit: 512m
+    ports:
+      - "127.0.0.1:8501:8501"
+    env_file:
+      - .env
+    environment:
+      PYTHONPATH: /app
+      GOOGLE_APPLICATION_CREDENTIALS: /app/secrets/gcp_sa.json
+      STREAMLIT_BROWSER_GATHER_USAGE_STATS: "false"
+    volumes:
+      - ./src:/app/src:ro
+      - ./config:/app/config:ro
+      - ./secrets:/app/secrets:ro
+    restart: unless-stopped
+    logging: *default-logging
+
 volumes:
   postgres_data: {}

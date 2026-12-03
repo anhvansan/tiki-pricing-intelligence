@@ -56,3 +56,10 @@
 | Alert Rules & Colored Discord Embeds | F06 / ADR-008 | `src/alerting/rules.py:26` | `evaluate_crawl_health / evaluate_pricing_anomalies / evaluate_fake_promos / format_discord_embed` | 5.2 |
 | Anti-Spam Alert State Store (JSON) | F01 / ADR-008 | `src/alerting/state.py:12` | `AlertStateStore` | 5.2 |
 | Discord Webhook Client & BQ Runner | R6 / ADR-008 | `src/alerting/discord.py:34` | `DiscordWebhookClient / dispatch_alerts / run_alerts` | 5.2 |
+| FinOps BigQuery Query Layer & Cache | F08 / T06 / R7 | `src/dashboard/queries.py:238` | `execute_bq_query / load_overview_products / compute_promo_kpis` | 6.1 |
+| Dashboard Semantic Theme & R10 Formatters | T06 / R10 | `src/dashboard/theme.py:12` | `SELLER_GROUP_COLORS / format_vnd / slo_badge / style_altair_chart` | 6.1 |
+| Multipage App & FinOps Sidebar Telemetry | T06 / F08 | `src/dashboard/app.py:120` | `main / _build_sidebar_filters / _render_finops_sidebar` | 6.1 |
+| Overview Page (SKU, Seller Group, Price Events) | T06 | `src/dashboard/pages/overview.py:33` | `render_overview_page` | 6.1 |
+| Promo Quality Page (14d History Guard & Deep Sale) | T06 / R10 | `src/dashboard/pages/promo_quality.py:31` | `render_promo_quality_page` | 6.1 |
+| Crawl Health & Ops Page (SLO & Heatmap) | T06 / F10 | `src/dashboard/pages/crawl_health.py:30` | `render_crawl_health_page` | 6.1 |
+| Pinned Streamlit UI Image (`--profile ui`) | T06 / R4 / R5 | `infra/streamlit/Dockerfile:1` | `tiki-streamlit:1.44.1` | 6.1 |
