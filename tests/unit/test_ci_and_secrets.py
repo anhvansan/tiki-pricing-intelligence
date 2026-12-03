@@ -28,6 +28,13 @@ def test_ci_workflow_structure_and_pinned_tools() -> None:
     assert "sqlfluff==3.3.0" in dbt_steps
     assert "dbt parse --profiles-dir . --target ci" in dbt_steps
 
+    parse_step = next(
+        step
+        for step in jobs["dbt-and-sql-lint"]["steps"]
+        if "dbt parse" in str(step.get("run", ""))
+    )
+    assert parse_step["env"]["GCP_PROJECT_ID"] == "ci-dummy-project"
+
 
 def test_dbt_profiles_contains_offline_ci_target() -> None:
     profiles = yaml.safe_load(Path("dbt_tiki/profiles.yml").read_text(encoding="utf-8"))

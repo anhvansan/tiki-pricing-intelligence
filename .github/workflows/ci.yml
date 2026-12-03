@@ -61,4 +61,7 @@ jobs:
         run: sqlfluff parse dbt_tiki/models/
       - name: Parse dbt project DAG (offline ci target)
         working-directory: dbt_tiki
+        env:
+          GCP_PROJECT_ID: ci-dummy-project
+          BQ_DATASET_PREFIX: tiki_ci
         run: dbt parse --profiles-dir . --target ci
