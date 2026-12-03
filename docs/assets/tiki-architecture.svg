@@ -1,0 +1,280 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" font-family="Inter, 'Segoe UI', Arial, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+  <defs>
+    <marker id="aB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="10" markerHeight="10" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10z" fill="#1D4ED8"/></marker>
+    <marker id="aO" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="10" markerHeight="10" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10z" fill="#F97316"/></marker>
+    <marker id="aR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="10" markerHeight="10" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10z" fill="#DC2626"/></marker>
+    <filter id="sh" x="-5%" y="-5%" width="110%" height="115%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.08"/></filter>
+  </defs>
+
+  <rect width="1600" height="900" fill="#F8FAFC"/>
+
+  <!-- Title -->
+  <text x="30" y="40" font-size="26" font-weight="700" fill="#0F172A">Tiki Price &amp; Promotion Intelligence</text>
+  <text x="30" y="62" font-size="14" fill="#475569">End-to-end price tracking, fake promo detection and FinOps-optimized data platform (Hybrid DE + AE)</text>
+
+  <!-- ===== Orchestration bar ===== -->
+  <rect x="30" y="80" width="1540" height="75" rx="14" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1.5" filter="url(#sh)"/>
+  <g transform="translate(50,98)">
+    <ellipse cx="18" cy="9" rx="4.5" ry="8" fill="#00C7D4"/>
+    <ellipse cx="18" cy="9" rx="4.5" ry="8" fill="#E43921" transform="rotate(120 18 18)"/>
+    <ellipse cx="18" cy="9" rx="4.5" ry="8" fill="#017CEE" transform="rotate(240 18 18)"/>
+    <circle cx="18" cy="18" r="3" fill="#fff"/>
+  </g>
+  <text x="102" y="113" font-size="16" font-weight="700" fill="#0F172A">Apache Airflow 2.10.4</text>
+  <text x="102" y="134" font-size="12" fill="#64748B">Orchestration · LocalExecutor + Postgres 16.6</text>
+  <rect x="410" y="104" width="220" height="28" rx="14" fill="#FFEDD5" stroke="#FB923C"/>
+  <text x="520" y="123" font-size="12" font-weight="600" fill="#9A3412" text-anchor="middle">tiki_ingest_hot · 4x/day</text>
+  <rect x="645" y="104" width="255" height="28" rx="14" fill="#FFEDD5" stroke="#FB923C"/>
+  <text x="772" y="123" font-size="12" font-weight="600" fill="#9A3412" text-anchor="middle">tiki_ingest_daily · 09:00 VN</text>
+  <rect x="915" y="104" width="200" height="28" rx="14" fill="#FFEDD5" stroke="#FB923C"/>
+  <text x="1015" y="123" font-size="12" font-weight="600" fill="#9A3412" text-anchor="middle">tiki_transform_daily</text>
+  <text x="1140" y="123" font-size="12" fill="#9A3412">ingest → validate → load → dbt build</text>
+
+  <!-- trigger arrows (orange dashed) -->
+  <path d="M520 155 V175" stroke="#F97316" stroke-width="2.2" stroke-dasharray="6 4" fill="none"/>
+  <path d="M772 155 V175 H165 V193" stroke="#F97316" stroke-width="2.2" stroke-dasharray="6 4" fill="none" marker-end="url(#aO)"/>
+  <path d="M1015 155 V193" stroke="#F97316" stroke-width="2.2" stroke-dasharray="6 4" fill="none" marker-end="url(#aO)"/>
+  <text x="190" y="169" font-size="11" fill="#C2410C">trigger ingest DAGs</text>
+  <text x="1027" y="181" font-size="11" fill="#C2410C">trigger dbt build</text>
+
+  <!-- ===== Column 1: Source & Ingestion ===== -->
+  <rect x="30" y="195" width="270" height="530" rx="16" fill="#fff" stroke="#CBD5E1" stroke-width="1.5" filter="url(#sh)"/>
+  <text x="48" y="222" font-size="15" font-weight="700" fill="#0F172A">Source &amp; Ingestion</text>
+
+  <rect x="45" y="240" width="240" height="110" rx="10" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <g transform="translate(58,254)"><circle cx="18" cy="18" r="18" fill="#1A94FF"/><text x="18" y="25" font-size="20" font-weight="800" fill="#fff" text-anchor="middle">T</text></g>
+  <text x="104" y="268" font-size="13" font-weight="700" fill="#0F172A">Tiki Public Listing API</text>
+  <text x="104" y="286" font-size="11.5" fill="#475569">5 categories</text>
+  <text x="104" y="302" font-size="11.5" fill="#475569">HCM delivery zone</text>
+  <rect x="58" y="312" width="112" height="24" rx="12" fill="#DBEAFE" stroke="#93C5FD"/>
+  <text x="114" y="328" font-size="12" font-weight="700" fill="#1E40AF" text-anchor="middle">3,428+ SKUs</text>
+
+  <path d="M165 350 V393" stroke="#1D4ED8" stroke-width="2.5" fill="none" marker-end="url(#aB)"/>
+
+  <rect x="45" y="395" width="240" height="245" rx="10" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <g transform="translate(58,408)">
+    <rect x="0" y="0" width="24" height="24" rx="7" fill="#3776AB"/>
+    <rect x="12" y="12" width="24" height="24" rx="7" fill="#FFD43B" stroke="#F8FAFC" stroke-width="2"/>
+    <circle cx="7" cy="7" r="2.2" fill="#fff"/><circle cx="29" cy="29" r="2.2" fill="#fff"/>
+  </g>
+  <text x="104" y="427" font-size="14" font-weight="700" fill="#0F172A">Async Crawler</text>
+  <text x="104" y="445" font-size="11.5" fill="#475569">Python 3.11</text>
+  <g font-size="11.5" font-weight="600" fill="#1E293B" text-anchor="middle">
+    <rect x="60" y="468" width="210" height="24" rx="12" fill="#fff" stroke="#CBD5E1"/><text x="165" y="484">httpx + asyncio</text>
+    <rect x="60" y="500" width="210" height="24" rx="12" fill="#fff" stroke="#CBD5E1"/><text x="165" y="516">aiolimiter ≤ 2 req/s</text>
+    <rect x="60" y="532" width="210" height="24" rx="12" fill="#fff" stroke="#CBD5E1"/><text x="165" y="548">tenacity retry + backoff</text>
+    <rect x="60" y="564" width="210" height="24" rx="12" fill="#fff" stroke="#CBD5E1"/><text x="165" y="580">Circuit breaker (429/403/5xx)</text>
+    <rect x="60" y="596" width="210" height="24" rx="12" fill="#fff" stroke="#CBD5E1"/><text x="165" y="612">Honors Retry-After</text>
+  </g>
+
+  <rect x="45" y="655" width="240" height="57" rx="10" fill="#F1F5F9" stroke="#CBD5E1"/>
+  <text x="60" y="676" font-size="11.5" fill="#334155"><tspan font-weight="700">Hot</tspan> (2 categories): 4x/day</text>
+  <text x="60" y="696" font-size="11.5" fill="#334155"><tspan font-weight="700">Standard</tspan> (3 categories): 09:00 VN</text>
+
+  <!-- crawler -> raw -->
+  <path d="M285 450 H317 V295 H353" stroke="#1D4ED8" stroke-width="2.5" fill="none" stroke-linejoin="round" marker-end="url(#aB)"/>
+
+  <!-- ===== Column 2: GCS ===== -->
+  <rect x="335" y="195" width="365" height="530" rx="16" fill="#fff" stroke="#93C5FD" stroke-width="1.5" filter="url(#sh)"/>
+  <g transform="translate(348,203)">
+    <polygon points="14,1 26,8 26,20 14,27 2,20 2,8" fill="#4285F4"/>
+    <ellipse cx="14" cy="10" rx="6" ry="2" fill="#fff"/>
+    <path d="M8 10 L9.5 19 Q14 21.5 18.5 19 L20 10" fill="none" stroke="#fff" stroke-width="2"/>
+  </g>
+  <text x="386" y="217" font-size="15" font-weight="700" fill="#0F172A">Google Cloud Storage</text>
+  <text x="386" y="233" font-size="11" fill="#64748B">asia-southeast1 · 2-tier data lake</text>
+
+  <rect x="355" y="255" width="325" height="80" rx="10" fill="#EFF6FF" stroke="#BFDBFE"/>
+  <text x="370" y="278" font-size="14" font-weight="700" fill="#1E3A8A">raw/</text>
+  <text x="370" y="298" font-size="12" fill="#334155">listings.jsonl.gz (immutable)</text>
+  <text x="370" y="316" font-size="12" fill="#334155">_metadata.json</text>
+
+  <path d="M517 335 V373" stroke="#1D4ED8" stroke-width="2.5" fill="none" marker-end="url(#aB)"/>
+
+  <rect x="355" y="375" width="325" height="90" rx="10" fill="#EEF2FF" stroke="#A5B4FC"/>
+  <text x="370" y="398" font-size="14" font-weight="700" fill="#3730A3">Validate &amp; Convert</text>
+  <text x="370" y="418" font-size="12" fill="#334155">Pydantic v2 · PyArrow strict schema</text>
+  <text x="370" y="436" font-size="12" fill="#334155">Schema drift detector</text>
+  <text x="370" y="454" font-size="12" fill="#334155">Row-level dedup + type contract</text>
+
+  <!-- split paths -->
+  <path d="M370 465 V547 H390" stroke="#1D4ED8" stroke-width="2.5" fill="none" marker-end="url(#aB)"/>
+  <path d="M358 465 V617 H390" stroke="#DC2626" stroke-width="2.2" stroke-dasharray="5 4" fill="none" marker-end="url(#aR)"/>
+  <path d="M358 617 V685 H390" stroke="#DC2626" stroke-width="2.2" stroke-dasharray="5 4" fill="none" marker-end="url(#aR)"/>
+
+  <rect x="392" y="520" width="288" height="55" rx="10" fill="#EFF6FF" stroke="#BFDBFE"/>
+  <text x="406" y="543" font-size="13" font-weight="700" fill="#1E3A8A">processed/</text>
+  <text x="406" y="562" font-size="11.5" fill="#334155">listings.parquet (Snappy)</text>
+
+  <rect x="392" y="590" width="288" height="55" rx="10" fill="#FEF2F2" stroke="#FCA5A5"/>
+  <text x="406" y="612" font-size="13" font-weight="700" fill="#991B1B">rejected/ (DLQ)</text>
+  <text x="406" y="631" font-size="11" fill="#334155">invalid rows .jsonl → ops_rejected_records</text>
+
+  <rect x="392" y="658" width="288" height="55" rx="10" fill="#FEF2F2" stroke="#FCA5A5"/>
+  <text x="406" y="680" font-size="13" font-weight="700" fill="#991B1B">ops/schema_drift/</text>
+  <text x="406" y="699" font-size="11" fill="#334155">drift_*.json → ops_schema_drift</text>
+
+  <!-- GCS -> BigQuery -->
+  <path d="M680 547 H717 V295 H753" stroke="#1D4ED8" stroke-width="2.5" fill="none" stroke-linejoin="round" marker-end="url(#aB)"/>
+  <path d="M680 617 H753" stroke="#DC2626" stroke-width="2.2" stroke-dasharray="5 4" fill="none" marker-end="url(#aR)"/>
+  <path d="M680 685 H753" stroke="#DC2626" stroke-width="2.2" stroke-dasharray="5 4" fill="none" marker-end="url(#aR)"/>
+
+  <!-- ===== Column 3: BigQuery ===== -->
+  <rect x="735" y="195" width="515" height="530" rx="16" fill="#fff" stroke="#93C5FD" stroke-width="1.5" filter="url(#sh)"/>
+  <g transform="translate(748,203)">
+    <polygon points="14,1 26,8 26,20 14,27 2,20 2,8" fill="#4386FA"/>
+    <circle cx="13" cy="12" r="4.5" fill="none" stroke="#fff" stroke-width="2"/>
+    <line x1="16.5" y1="15.5" x2="20" y2="19" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+  <text x="786" y="217" font-size="15" font-weight="700" fill="#0F172A">Google BigQuery</text>
+  <text x="786" y="233" font-size="11" fill="#64748B">asia-southeast1 · warehouse + transformation</text>
+
+  <!-- Bronze -->
+  <rect x="755" y="250" width="475" height="105" rx="10" fill="#EFF6FF" stroke="#93C5FD"/>
+  <text x="770" y="273" font-size="14" font-weight="700" fill="#1E3A8A">Bronze · tiki_raw</text>
+  <text x="770" y="294" font-size="12" fill="#334155">Free batch load + Stage-and-Swap DML</text>
+  <text x="770" y="312" font-size="12" fill="#334155">DELETE + INSERT in 1 transaction</text>
+  <text x="770" y="333" font-size="11.5" fill="#334155">Partition: snapshot_date · Cluster: category_id, brand_name</text>
+  <rect x="1015" y="262" width="200" height="28" rx="14" fill="#DCFCE7" stroke="#4ADE80"/>
+  <text x="1115" y="281" font-size="12.5" font-weight="800" fill="#166534" text-anchor="middle">-96.67% bytes scanned</text>
+  <text x="1115" y="306" font-size="10.5" fill="#64748B" text-anchor="middle">19.71 MB → 0.63 MiB</text>
+
+  <path d="M992 355 V370" stroke="#1D4ED8" stroke-width="2.5" fill="none" marker-end="url(#aB)"/>
+
+  <!-- dbt -->
+  <rect x="755" y="372" width="475" height="188" rx="10" fill="#FFF4F1" stroke="#FDBA9E"/>
+  <g transform="translate(768,380)"><rect width="30" height="30" rx="8" fill="#FF694B"/><text x="15" y="20" font-size="12" font-weight="800" fill="#fff" text-anchor="middle">dbt</text></g>
+  <text x="808" y="393" font-size="14" font-weight="700" fill="#0F172A">Silver &amp; Gold · dbt-bigquery 1.9.0</text>
+  <text x="808" y="410" font-size="11.5" fill="#64748B">isolated /opt/dbt_venv</text>
+  <rect x="1055" y="382" width="165" height="28" rx="14" fill="#DCFCE7" stroke="#4ADE80"/>
+  <text x="1137" y="401" font-size="12.5" font-weight="800" fill="#166534" text-anchor="middle">61/61 tests pass</text>
+
+  <rect x="767" y="428" width="90" height="122" rx="8" fill="#fff" stroke="#FDBA9E"/>
+  <text x="779" y="450" font-size="12" font-weight="700" fill="#9A3412">staging</text>
+  <text x="779" y="470" font-size="11.5" fill="#334155">Views</text>
+  <text x="779" y="486" font-size="11.5" fill="#334155">clean + typed</text>
+
+  <rect x="875" y="428" width="165" height="122" rx="8" fill="#fff" stroke="#FDBA9E"/>
+  <text x="887" y="450" font-size="12" font-weight="700" fill="#9A3412">intermediate</text>
+  <text x="887" y="470" font-size="11.5" fill="#334155">SCD2 snapshots</text>
+  <text x="887" y="486" font-size="11.5" fill="#334155">snp_product, snp_seller</text>
+  <text x="887" y="502" font-size="11.5" fill="#334155">30d RANGE window</text>
+  <text x="887" y="518" font-size="11.5" fill="#334155">Self-join +</text>
+  <text x="887" y="534" font-size="11.5" fill="#334155">APPROX_QUANTILES</text>
+
+  <rect x="1058" y="428" width="165" height="122" rx="8" fill="#fff" stroke="#FDBA9E"/>
+  <text x="1070" y="450" font-size="12" font-weight="700" fill="#9A3412">marts</text>
+  <text x="1070" y="470" font-size="11.5" fill="#334155">dim_product</text>
+  <text x="1070" y="486" font-size="11" fill="#334155">(DROPPED_OUT_OF_TOP_N)</text>
+  <text x="1070" y="502" font-size="11.5" fill="#334155">fct_product_daily</text>
+  <text x="1070" y="518" font-size="11.5" fill="#334155">mart_promo_quality</text>
+  <text x="1070" y="534" font-size="11.5" fill="#334155">mart_crawl_health</text>
+
+  <path d="M857 489 H873" stroke="#1D4ED8" stroke-width="2.5" fill="none" marker-end="url(#aB)"/>
+  <path d="M1040 489 H1056" stroke="#1D4ED8" stroke-width="2.5" fill="none" marker-end="url(#aB)"/>
+
+  <!-- Ops tables -->
+  <rect x="755" y="578" width="220" height="134" rx="10" fill="#FEF2F2" stroke="#FCA5A5"/>
+  <text x="770" y="601" font-size="13" font-weight="700" fill="#991B1B">Ops tables</text>
+  <text x="770" y="622" font-size="12" fill="#334155">ops_rejected_records</text>
+  <text x="770" y="640" font-size="12" fill="#334155">ops_schema_drift</text>
+  <text x="770" y="666" font-size="11.5" fill="#7F1D1D">feeds crawl health SLOs</text>
+  <text x="770" y="686" font-size="11" fill="#64748B">dlq_rate · schema_drift_count</text>
+  <path d="M865 578 V563" stroke="#DC2626" stroke-width="2.2" stroke-dasharray="5 4" fill="none" marker-end="url(#aR)"/>
+
+  <!-- FinOps -->
+  <rect x="995" y="578" width="235" height="134" rx="10" fill="#F0FDF4" stroke="#86EFAC"/>
+  <text x="1010" y="601" font-size="13" font-weight="700" fill="#166534">FinOps guardrails</text>
+  <text x="1010" y="624" font-size="12" fill="#334155">Partition filter on every query</text>
+  <text x="1010" y="644" font-size="12" fill="#334155">Cluster pruning on category</text>
+  <text x="1010" y="664" font-size="12" fill="#334155">30-day sim, 123,240 rows</text>
+  <text x="1010" y="684" font-size="12" fill="#334155">Query cache off in benchmark</text>
+
+  <!-- ===== Column 4: Serving ===== -->
+  <rect x="1285" y="195" width="285" height="530" rx="16" fill="#fff" stroke="#CBD5E1" stroke-width="1.5" filter="url(#sh)"/>
+  <text x="1303" y="222" font-size="15" font-weight="700" fill="#0F172A">Serving &amp; Observability</text>
+
+  <rect x="1300" y="240" width="255" height="300" rx="10" fill="#FFF5F5" stroke="#FFB4B4"/>
+  <g transform="translate(1313,252)">
+    <polygon points="18,5 34,13 18,21 2,13" fill="#FF4B4B"/>
+    <polygon points="2,19 18,27 34,19 34,25 18,33 2,25" fill="#C93030"/>
+  </g>
+  <text x="1360" y="271" font-size="14" font-weight="700" fill="#0F172A">Streamlit MVP</text>
+  <text x="1360" y="289" font-size="11.5" fill="#64748B">Dashboard · --profile ui</text>
+  <rect x="1315" y="308" width="110" height="26" rx="13" fill="#F1F5F9" stroke="#CBD5E1"/>
+  <text x="1370" y="325" font-size="12" font-weight="600" fill="#334155" text-anchor="middle">512 MiB RAM</text>
+  <rect x="1435" y="308" width="105" height="26" rx="13" fill="#DCFCE7" stroke="#4ADE80"/>
+  <text x="1487" y="325" font-size="12" font-weight="800" fill="#166534" text-anchor="middle">0 B cache hit</text>
+  <rect x="1315" y="342" width="225" height="26" rx="13" fill="#F1F5F9" stroke="#CBD5E1"/>
+  <text x="1427" y="359" font-size="11.5" font-weight="600" fill="#334155" text-anchor="middle">@st.cache_data(ttl=3600)</text>
+  <text x="1315" y="394" font-size="12" font-weight="700" fill="#991B1B">3 pages</text>
+  <g font-size="12" font-weight="600" fill="#1E293B" text-anchor="middle">
+    <rect x="1315" y="404" width="225" height="28" rx="8" fill="#fff" stroke="#FFB4B4"/><text x="1427" y="423">Overview</text>
+    <rect x="1315" y="438" width="225" height="28" rx="8" fill="#fff" stroke="#FFB4B4"/><text x="1427" y="457">Promo Quality</text>
+    <rect x="1315" y="472" width="225" height="28" rx="8" fill="#fff" stroke="#FFB4B4"/><text x="1427" y="491">Crawl Health &amp; Ops</text>
+  </g>
+  <text x="1315" y="523" font-size="11.5" fill="#64748B">Altair charts · partition-filtered SQL</text>
+
+  <rect x="1300" y="570" width="255" height="142" rx="10" fill="#F5F3FF" stroke="#C4B5FD"/>
+  <g transform="translate(1313,582)">
+    <rect width="36" height="36" rx="10" fill="#5865F2"/>
+    <rect x="6" y="10" width="24" height="16" rx="7" fill="#fff"/>
+    <circle cx="13" cy="18" r="2.6" fill="#5865F2"/><circle cx="23" cy="18" r="2.6" fill="#5865F2"/>
+  </g>
+  <text x="1360" y="601" font-size="14" font-weight="700" fill="#0F172A">Discord Webhook</text>
+  <text x="1360" y="619" font-size="11.5" fill="#64748B">Anti-spam alert embeds</text>
+  <rect x="1315" y="640" width="72" height="24" rx="12" fill="#FEE2E2" stroke="#F87171"/>
+  <text x="1351" y="656" font-size="11.5" font-weight="700" fill="#991B1B" text-anchor="middle">Critical</text>
+  <rect x="1395" y="640" width="72" height="24" rx="12" fill="#FEF3C7" stroke="#FBBF24"/>
+  <text x="1431" y="656" font-size="11.5" font-weight="700" fill="#92400E" text-anchor="middle">Warning</text>
+  <rect x="1475" y="640" width="65" height="24" rx="12" fill="#DBEAFE" stroke="#60A5FA"/>
+  <text x="1507" y="656" font-size="11.5" font-weight="700" fill="#1E40AF" text-anchor="middle">Info</text>
+  <text x="1315" y="692" font-size="11.5" fill="#334155">6h cooldown · alert_state.json</text>
+
+  <!-- marts -> Streamlit, marts -> Discord -->
+  <path d="M1223 470 H1298" stroke="#1D4ED8" stroke-width="2.5" fill="none" marker-end="url(#aB)"/>
+  <path d="M1223 535 H1268 V641 H1298" stroke="#DC2626" stroke-width="2.2" stroke-dasharray="5 4" fill="none" stroke-linejoin="round" marker-end="url(#aR)"/>
+
+  <!-- ===== Bottom row ===== -->
+  <rect x="30" y="745" width="900" height="120" rx="14" fill="#F1F5F9" stroke="#CBD5E1" filter="url(#sh)"/>
+  <g transform="translate(50,764)">
+    <rect width="40" height="40" rx="10" fill="#24292F"/>
+    <circle cx="20" cy="20" r="11" fill="none" stroke="#2088FF" stroke-width="3"/>
+    <polygon points="17,14 27,20 17,26" fill="#fff"/>
+  </g>
+  <text x="105" y="783" font-size="16" font-weight="700" fill="#0F172A">GitHub Actions CI</text>
+  <text x="105" y="803" font-size="12" fill="#64748B">100% offline · no cloud credentials in CI</text>
+  <rect x="105" y="822" width="170" height="28" rx="14" fill="#fff" stroke="#CBD5E1"/>
+  <text x="190" y="841" font-size="12" font-weight="600" fill="#1E293B" text-anchor="middle">secret-scan · 4s</text>
+  <rect x="290" y="822" width="235" height="28" rx="14" fill="#DCFCE7" stroke="#4ADE80"/>
+  <text x="407" y="841" font-size="12" font-weight="700" fill="#166534" text-anchor="middle">ruff + pytest · 55 passed</text>
+  <rect x="540" y="822" width="230" height="28" rx="14" fill="#fff" stroke="#CBD5E1"/>
+  <text x="655" y="841" font-size="12" font-weight="600" fill="#1E293B" text-anchor="middle">sqlfluff + dbt parse</text>
+
+  <!-- Legend -->
+  <rect x="950" y="745" width="380" height="120" rx="14" fill="#fff" stroke="#CBD5E1" filter="url(#sh)"/>
+  <text x="968" y="768" font-size="13" font-weight="700" fill="#0F172A">Legend</text>
+  <path d="M968 790 H1028" stroke="#1D4ED8" stroke-width="2.5" marker-end="url(#aB)"/>
+  <text x="1042" y="794" font-size="12" fill="#334155">Main data flow</text>
+  <path d="M968 814 H1028" stroke="#F97316" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#aO)"/>
+  <text x="1042" y="818" font-size="12" fill="#334155">Orchestration / transform trigger</text>
+  <path d="M968 838 H1028" stroke="#DC2626" stroke-width="2.2" stroke-dasharray="5 4" marker-end="url(#aR)"/>
+  <text x="1042" y="842" font-size="12" fill="#334155">DLQ / schema drift / alert path</text>
+
+  <!-- Docker badge -->
+  <rect x="1350" y="745" width="220" height="120" rx="14" fill="#EFF8FF" stroke="#93C5FD" filter="url(#sh)"/>
+  <g transform="translate(1364,762)" fill="#2496ED">
+    <path d="M2 20 H40 C40 30 32 36 20 36 C10 36 3 31 2 20Z"/>
+    <rect x="6" y="12" width="6" height="6" rx="1"/><rect x="13" y="12" width="6" height="6" rx="1"/>
+    <rect x="20" y="12" width="6" height="6" rx="1"/><rect x="27" y="12" width="6" height="6" rx="1"/>
+    <rect x="13" y="5" width="6" height="6" rx="1"/><rect x="20" y="5" width="6" height="6" rx="1"/>
+  </g>
+  <text x="1420" y="783" font-size="13" font-weight="700" fill="#0F172A">Docker · WSL2</text>
+  <text x="1420" y="801" font-size="11" fill="#64748B">Budget ≤ 3.8 GB</text>
+  <rect x="1366" y="822" width="100" height="24" rx="12" fill="#fff" stroke="#93C5FD"/>
+  <text x="1416" y="838" font-size="11.5" font-weight="700" fill="#1E40AF" text-anchor="middle">Core 1.11 GiB</text>
+  <rect x="1474" y="822" width="80" height="24" rx="12" fill="#fff" stroke="#93C5FD"/>
+  <text x="1514" y="838" font-size="11.5" font-weight="700" fill="#1E40AF" text-anchor="middle">UI 512 MiB</text>
+
+  <text x="30" y="890" font-size="11" fill="#94A3B8">Phase 1 MVP · benchmarks verified 2026-12-01 to 2026-12-02</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo5N2NiYmUzYS1jY2YzLTRjZDAtYmM4NC1lZTc3YWE1NWQzNTMAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaP/Mk09x31fRar5j8GxbJ3IAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo1ZjcyMzljMS0wNWI0LTRlYTAtYTQyYy1iYjEwNGViMTI1MzBscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoQ+Tzwf4/N2vCGp32/5EWlQAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggVtsTI5342Q+AoWVY9VmHE5/CMpAfxKgGsCRD62yFadykZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaH2cxpwMf9KjtqcKb6noKFkAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIMoATXZl2zKox+L8s93s0wD743qRFYGUHrwIWiMC2UE+ZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GVQUZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjk3Y2JiZTNhLWNjZjMtNGNkMC1iYzg0LWVlNzdhYTU1ZDM1My9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjNmM2FjNWU4LWRlNDQtNDVjOS04MjcxLThjODFjOTdhYWViNnJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCBW2xMjnfjZD4ChZVj1WYcTn8IykB/EqAawJEPrbIVp3KJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggTmV4XpUxmjAz/5hVlYP9IbIhH/UL5ljojnHEA9CIW4miY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgggROAsCMwFUxTLlgcC2/b02PdO6UAc44yZQOJprUN57Z0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQPPFDv++GK+9XuYVhFKTfads5VwrQKeRBPRoPxLEchHvAfbh1dt0lD/y3DyJSeOu7+8pbSi2K+DQcaNKDaZKMaw=</c2pa:manifest></metadata></svg>
