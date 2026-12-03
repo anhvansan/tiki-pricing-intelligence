@@ -11,3 +11,12 @@ tiki_bigquery:
       threads: 2
       timeout_seconds: 300
       priority: interactive
+    ci:
+      type: bigquery
+      method: oauth
+      project: "{{ env_var('GCP_PROJECT_ID', 'ci-dummy-project') }}"
+      dataset: "{{ env_var('BQ_DATASET_PREFIX', 'tiki_ci') }}"
+      location: "{{ env_var('BQ_LOCATION', 'asia-southeast1') }}"
+      threads: 2
+      timeout_seconds: 300
+      priority: interactive

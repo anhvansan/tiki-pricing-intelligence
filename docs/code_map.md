@@ -63,3 +63,5 @@
 | Promo Quality Page (14d History Guard & Deep Sale) | T06 / R10 | `src/dashboard/pages/promo_quality.py:31` | `render_promo_quality_page` | 6.1 |
 | Crawl Health & Ops Page (SLO & Heatmap) | T06 / F10 | `src/dashboard/pages/crawl_health.py:30` | `render_crawl_health_page` | 6.1 |
 | Pinned Streamlit UI Image (`--profile ui`) | T06 / R4 / R5 | `infra/streamlit/Dockerfile:1` | `tiki-streamlit:1.44.1` | 6.1 |
+| Secret Guard Scanner (R6) | T08 / R6 | `scripts/check_secrets.py:44` | `scan_file_paths / scan_text / run_secret_scan` | 7.2 |
+| GitHub Actions Offline CI Workflow | T08 / R11 | `.github/workflows/ci.yml:1` | `secret-scan / python-lint-and-test / dbt-and-sql-lint` | 7.2 |

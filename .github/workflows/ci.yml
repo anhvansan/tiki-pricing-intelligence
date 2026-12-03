@@ -1,0 +1,64 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: "${{ github.workflow }}-${{ github.ref }}"
+  cancel-in-progress: true
+
+jobs:
+  secret-scan:
+    name: Secret Guard (R6)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Scan tracked files for secrets
+        run: python scripts/check_secrets.py
+
+  python-lint-and-test:
+    name: Ruff Lint & Offline Unit Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install project and dev dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev,ui]"
+      - name: Run ruff linter
+        run: ruff check .
+      - name: Run offline unit tests
+        run: pytest tests/unit/ -q
+
+  dbt-and-sql-lint:
+    name: SQLFluff & dbt Parse
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install dbt-bigquery and sqlfluff
+        run: |
+          python -m pip install --upgrade pip
+          pip install dbt-bigquery==1.9.0 sqlfluff==3.3.0
+      - name: Parse SQL models with SQLFluff
+        run: sqlfluff parse dbt_tiki/models/
+      - name: Parse dbt project DAG (offline ci target)
+        working-directory: dbt_tiki
+        run: dbt parse --profiles-dir . --target ci
