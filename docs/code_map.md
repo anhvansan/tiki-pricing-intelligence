@@ -65,3 +65,6 @@
 | Pinned Streamlit UI Image (`--profile ui`) | T06 / R4 / R5 | `infra/streamlit/Dockerfile:1` | `tiki-streamlit:1.44.1` | 6.1 |
 | Secret Guard Scanner (R6) | T08 / R6 | `scripts/check_secrets.py:44` | `scan_file_paths / scan_text / run_secret_scan` | 7.2 |
 | GitHub Actions Offline CI Workflow | T08 / R11 | `.github/workflows/ci.yml:1` | `secret-scan / python-lint-and-test / dbt-and-sql-lint` | 7.2 |
+| Standardized Operational Makefile | T08 | `Makefile:1` | `lint / test / secret-scan / up / ui / crawl / dbt-build` | 7.1 |
+| Phase 1 Verified Benchmarks & SLOs Report | R14 / F08 | `docs/benchmarks/results.md:1` | `SLO Actuals & BQ Benchmark` | 7.3 |
+| Portfolio README (DE + AE Architecture & Gallery) | R14 / T08 | `README.md:1` | `End-to-End Architecture & Quickstart` | 7.4 |

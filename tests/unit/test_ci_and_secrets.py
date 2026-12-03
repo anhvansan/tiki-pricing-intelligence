@@ -74,3 +74,35 @@ def test_secret_guard_blocks_sensitive_files_and_patterns() -> None:
 
     # Current tracked files in repository must pass with 0 violations
     assert run_secret_scan() == []
+
+
+def test_makefile_has_standard_targets_and_tab_recipes() -> None:
+    makefile_text = Path("Makefile").read_text(encoding="utf-8")
+    expected_targets = [
+        "help",
+        "lint",
+        "format",
+        "test",
+        "secret-scan",
+        "gcp-check",
+        "bq-bench",
+        "up",
+        "down",
+        "ui",
+        "ui-down",
+        "ui-local",
+        "crawl",
+        "validate-parquet",
+        "load",
+        "dbt-build",
+        "dbt-test",
+        "alert-test",
+        "disk-report",
+    ]
+    for target in expected_targets:
+        assert f"{target}:" in makefile_text
+
+    # Every recipe line in Makefile must begin with a literal TAB character
+    for line in makefile_text.splitlines():
+        if line.startswith((" ", "\t")) and line.strip() and not line.lstrip().startswith("#"):
+            assert line.startswith("\t"), f"Recipe line must start with TAB: {line!r}"
