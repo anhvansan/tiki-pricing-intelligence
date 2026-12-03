@@ -1,0 +1,226 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" font-family="Inter, 'Segoe UI', Arial, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+  <defs>
+    <marker id="aG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="10" markerHeight="10" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10z" fill="#64748B"/></marker>
+    <filter id="sh" x="-5%" y="-5%" width="110%" height="115%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.10"/></filter>
+    <style>
+      .m { font-family: 'JetBrains Mono', Consolas, 'Courier New', monospace; font-size: 12px; fill: #0F172A; }
+      .t { font-size: 10.5px; fill: #94A3B8; text-anchor: end; }
+      .n { font-size: 10px; fill: #64748B; font-family: Inter, 'Segoe UI', Arial, sans-serif; }
+      .bd { font-size: 9px; font-weight: 800; text-anchor: middle; fill: #fff; }
+      .grp { font-size: 10.5px; font-weight: 700; fill: #475569; }
+    </style>
+  </defs>
+
+  <rect width="1600" height="900" fill="#F8FAFC"/>
+
+  <!-- Title -->
+  <text x="40" y="40" font-size="26" font-weight="700" fill="#0F172A">Hybrid Star Schema · Marts Layer (BigQuery)</text>
+  <text x="40" y="62" font-size="14" fill="#475569">Kimball-style ERD: periodic snapshot fact, SCD2 dimensions and derived event / interval tables</text>
+
+  <!-- ================= dim_product ================= -->
+  <rect x="40" y="90" width="360" height="322" rx="10" fill="#fff" stroke="#C4B5FD" stroke-width="1.5" filter="url(#sh)"/>
+  <path d="M40 134 V100 a10 10 0 0 1 10 -10 H390 a10 10 0 0 1 10 10 V134 Z" fill="#5B21B6"/>
+  <text x="56" y="118" font-family="'JetBrains Mono', Consolas, monospace" font-size="15" font-weight="700" fill="#fff">dim_product</text>
+  <rect x="304" y="102" width="84" height="20" rx="10" fill="#EDE9FE"/>
+  <text x="346" y="116" font-size="11" font-weight="700" fill="#5B21B6" text-anchor="middle">SCD Type 2</text>
+
+  <rect x="54" y="139" width="24" height="14" rx="4" fill="#F59E0B"/><text class="bd" x="66" y="150">PK</text>
+  <text class="m" x="88" y="150">product_sk<tspan class="n" dx="6">(dbt_scd_id)</tspan></text><text class="t" x="388" y="150">STRING</text>
+
+  <rect x="54" y="163" width="24" height="14" rx="4" fill="#14B8A6"/><text class="bd" x="66" y="174">BK</text>
+  <text class="m" x="88" y="174">product_id</text><text class="t" x="388" y="174">INT64</text>
+
+  <text class="m" x="88" y="198">name</text><text class="t" x="388" y="198">STRING</text>
+  <text class="m" x="88" y="222">brand_name</text><text class="t" x="388" y="222">STRING</text>
+  <text class="m" x="88" y="246">category_id</text><text class="t" x="388" y="246">INT64</text>
+  <text class="m" x="88" y="270">lifecycle_status</text><text class="t" x="388" y="270">STRING</text>
+  <text class="n" x="88" y="289">NEW | ACTIVE | OUT_OF_STOCK</text>
+  <text class="n" x="88" y="303">DROPPED_OUT_OF_TOP_N | HISTORICAL</text>
+  <text class="m" x="88" y="326">first_seen_date</text><text class="t" x="388" y="326">DATE</text>
+  <text class="m" x="88" y="350">valid_from</text><text class="t" x="388" y="350">TIMESTAMP</text>
+  <text class="m" x="88" y="374">valid_to</text><text class="t" x="388" y="374">TIMESTAMP</text>
+  <text class="m" x="88" y="398">is_current</text><text class="t" x="388" y="398">BOOL</text>
+
+  <text class="n" x="40" y="430">Join: product_id AND snapshot_date</text>
+  <text class="n" x="40" y="444">BETWEEN valid_from AND valid_to</text>
+
+  <!-- ================= dim_seller ================= -->
+  <rect x="40" y="470" width="360" height="234" rx="10" fill="#fff" stroke="#C4B5FD" stroke-width="1.5" filter="url(#sh)"/>
+  <path d="M40 514 V480 a10 10 0 0 1 10 -10 H390 a10 10 0 0 1 10 10 V514 Z" fill="#5B21B6"/>
+  <text x="56" y="498" font-family="'JetBrains Mono', Consolas, monospace" font-size="15" font-weight="700" fill="#fff">dim_seller</text>
+  <rect x="304" y="482" width="84" height="20" rx="10" fill="#EDE9FE"/>
+  <text x="346" y="496" font-size="11" font-weight="700" fill="#5B21B6" text-anchor="middle">SCD Type 2</text>
+
+  <rect x="54" y="519" width="24" height="14" rx="4" fill="#F59E0B"/><text class="bd" x="66" y="530">PK</text>
+  <text class="m" x="88" y="530">seller_sk<tspan class="n" dx="6">(dbt_scd_id)</tspan></text><text class="t" x="388" y="530">STRING</text>
+  <rect x="54" y="543" width="24" height="14" rx="4" fill="#14B8A6"/><text class="bd" x="66" y="554">BK</text>
+  <text class="m" x="88" y="554">seller_id</text><text class="t" x="388" y="554">INT64</text>
+  <text class="m" x="88" y="578">seller_group</text><text class="t" x="388" y="578">STRING</text>
+  <text class="n" x="88" y="596">Tiki Trading | Verified Store | Marketplace</text>
+  <text class="m" x="88" y="618">tiki_verified</text><text class="t" x="388" y="618">BOOL</text>
+  <text class="m" x="88" y="642">valid_from</text><text class="t" x="388" y="642">TIMESTAMP</text>
+  <text class="m" x="88" y="666">valid_to</text><text class="t" x="388" y="666">TIMESTAMP</text>
+  <text class="m" x="88" y="690">is_current</text><text class="t" x="388" y="690">BOOL</text>
+
+  <text class="n" x="40" y="724">Join: seller_id</text>
+
+  <!-- ================= fct_product_daily ================= -->
+  <rect x="520" y="100" width="440" height="520" rx="10" fill="#fff" stroke="#1E3A8A" stroke-width="2" filter="url(#sh)"/>
+  <path d="M520 190 V110 a10 10 0 0 1 10 -10 H950 a10 10 0 0 1 10 10 V190 Z" fill="#1E3A8A"/>
+  <text x="536" y="127" font-family="'JetBrains Mono', Consolas, monospace" font-size="17" font-weight="700" fill="#fff">fct_product_daily</text>
+  <text x="536" y="146" font-size="11.5" fill="#BFDBFE">Periodic Snapshot Fact · grain: product_id × snapshot_date</text>
+  <rect x="534" y="157" width="172" height="22" rx="11" fill="#DBEAFE"/>
+  <text x="620" y="172" font-size="10.5" font-weight="700" fill="#1E3A8A" text-anchor="middle">PARTITION BY snapshot_date</text>
+  <rect x="714" y="157" width="222" height="22" rx="11" fill="#DBEAFE"/>
+  <text x="825" y="172" font-size="10.5" font-weight="700" fill="#1E3A8A" text-anchor="middle">CLUSTER BY category_id, brand_name</text>
+
+  <!-- group: keys -->
+  <rect x="521" y="190" width="438" height="22" fill="#F1F5F9"/>
+  <text class="grp" x="536" y="205">Keys</text>
+  <rect x="534" y="217" width="24" height="14" rx="4" fill="#F59E0B"/><text class="bd" x="546" y="228">PK</text>
+  <rect x="564" y="217" width="24" height="14" rx="4" fill="#3B82F6"/><text class="bd" x="576" y="228">FK</text>
+  <text class="m" x="598" y="228">product_id</text><text class="t" x="946" y="228">INT64</text>
+  <rect x="534" y="241" width="24" height="14" rx="4" fill="#F59E0B"/><text class="bd" x="546" y="252">PK</text>
+  <text class="m" x="598" y="252">snapshot_date</text><text class="t" x="946" y="252">DATE</text>
+  <rect x="534" y="265" width="24" height="14" rx="4" fill="#3B82F6"/><text class="bd" x="546" y="276">FK</text>
+  <text class="m" x="598" y="276">seller_id</text><text class="t" x="946" y="276">INT64</text>
+
+  <!-- group: denormalized -->
+  <rect x="521" y="288" width="438" height="22" fill="#F1F5F9"/>
+  <text class="grp" x="536" y="303">Denormalized cluster keys</text>
+  <rect x="534" y="315" width="24" height="14" rx="4" fill="#16A34A"/><text class="bd" x="546" y="326">DN</text>
+  <text class="m" x="598" y="326">category_id</text><text class="t" x="946" y="326">INT64</text>
+  <rect x="534" y="339" width="24" height="14" rx="4" fill="#16A34A"/><text class="bd" x="546" y="350">DN</text>
+  <text class="m" x="598" y="350">brand_name</text><text class="t" x="946" y="350">STRING</text>
+  <rect x="534" y="363" width="24" height="14" rx="4" fill="#16A34A"/><text class="bd" x="546" y="374">DN</text>
+  <text class="m" x="598" y="374">seller_group</text><text class="t" x="946" y="374">STRING</text>
+  <text class="n" x="536" y="394" font-style="italic">Selective denormalization for BigQuery FinOps</text>
+
+  <!-- group: measures -->
+  <rect x="521" y="404" width="438" height="22" fill="#F1F5F9"/>
+  <text class="grp" x="536" y="419">Measures &amp; flags</text>
+  <text class="m" x="598" y="448">price</text><text class="t" x="946" y="448">INT64</text>
+  <text class="m" x="598" y="472">original_price</text><text class="t" x="946" y="472">INT64</text>
+  <text class="m" x="598" y="496">discount_depth</text><text class="t" x="946" y="496">FLOAT64</text>
+  <text class="m" x="598" y="520">daily_units_sold</text><text class="t" x="946" y="520">INT64</text>
+  <text class="m" x="598" y="544">is_sales_anomaly</text><text class="t" x="946" y="544">BOOL</text>
+  <text class="m" x="598" y="568">reference_price_30d</text><text class="t" x="946" y="568">FLOAT64</text>
+  <text class="m" x="598" y="592">price_zscore_30d</text><text class="t" x="946" y="592">FLOAT64</text>
+  <text class="m" x="598" y="616">is_pricing_error_anomaly</text><text class="t" x="946" y="616">BOOL</text>
+
+  <!-- ================= Relationships (Crow's Foot) ================= -->
+  <g stroke="#334155" stroke-width="2" fill="none" stroke-linejoin="round">
+    <!-- dim_product 1 : N fact -->
+    <path d="M400 170 H452 V224 H520"/>
+    <path d="M410 164 V176 M416 164 V176"/>
+    <path d="M502 224 L520 216 M502 224 L520 224 M502 224 L520 232"/>
+    <!-- dim_seller 1 : N fact -->
+    <path d="M400 550 H468 V272 H520"/>
+    <path d="M410 544 V556 M416 544 V556"/>
+    <path d="M502 272 L520 264 M502 272 L520 272 M502 272 L520 280"/>
+  </g>
+  <rect x="434" y="189" width="36" height="16" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="452" y="201" font-size="10" font-weight="700" fill="#334155" text-anchor="middle">1 : N</text>
+  <rect x="450" y="402" width="36" height="16" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="468" y="414" font-size="10" font-weight="700" fill="#334155" text-anchor="middle">1 : N</text>
+  <text x="424" y="164" font-size="11" font-weight="700" fill="#334155">1</text>
+  <text x="486" y="217" font-size="11" font-weight="700" fill="#334155">N</text>
+  <text x="424" y="544" font-size="11" font-weight="700" fill="#334155">1</text>
+  <text x="486" y="265" font-size="11" font-weight="700" fill="#334155">N</text>
+
+  <!-- ================= int_daily_product_metrics (source) ================= -->
+  <rect x="540" y="664" width="400" height="64" rx="10" fill="#fff" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="556" y="689" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#9A3412">int_daily_product_metrics</text>
+  <text x="556" y="709" font-size="11" fill="#64748B">Intermediate · grain: product_id × date · daily_closing</text>
+
+  <path d="M740 664 V624" stroke="#64748B" stroke-width="2" stroke-dasharray="6 4" fill="none" marker-end="url(#aG)"/>
+  <text x="752" y="648" font-size="10.5" fill="#64748B">derived from</text>
+
+  <!-- derived bus -->
+  <path d="M940 696 H1040 V192" stroke="#64748B" stroke-width="2" stroke-dasharray="6 4" fill="none" stroke-linejoin="round"/>
+  <path d="M1040 192 H1098" stroke="#64748B" stroke-width="2" stroke-dasharray="6 4" fill="none" marker-end="url(#aG)"/>
+  <path d="M1040 410 H1098" stroke="#64748B" stroke-width="2" stroke-dasharray="6 4" fill="none" marker-end="url(#aG)"/>
+  <path d="M1040 640 H1098" stroke="#64748B" stroke-width="2" stroke-dasharray="6 4" fill="none" marker-end="url(#aG)"/>
+  <text x="990" y="688" font-size="10.5" fill="#64748B" text-anchor="middle">derived from</text>
+
+  <!-- ================= mart_promo_quality ================= -->
+  <rect x="1100" y="100" width="460" height="184" rx="10" fill="#fff" stroke="#FCD34D" stroke-width="1.5" filter="url(#sh)"/>
+  <path d="M1100 136 V110 a10 10 0 0 1 10 -10 H1550 a10 10 0 0 1 10 10 V136 Z" fill="#B45309"/>
+  <text x="1116" y="124" font-family="'JetBrains Mono', Consolas, monospace" font-size="14" font-weight="700" fill="#fff">mart_promo_quality</text>
+  <rect x="1440" y="110" width="108" height="20" rx="10" fill="#FEF3C7"/>
+  <text x="1494" y="124" font-size="11" font-weight="700" fill="#92400E" text-anchor="middle">Domain Mart</text>
+  <rect x="1101" y="136" width="458" height="20" fill="#FFFBEB"/>
+  <text x="1116" y="150" font-size="11" fill="#92400E">Grain: product_id × snapshot_date (same as fact)</text>
+
+  <rect x="1114" y="161" width="24" height="14" rx="4" fill="#F59E0B"/><text class="bd" x="1126" y="172">PK</text>
+  <text class="m" x="1148" y="172">product_id, snapshot_date</text>
+  <text class="m" x="1148" y="196">is_promo_listed</text><text class="t" x="1546" y="196">BOOL</text>
+  <text class="m" x="1148" y="220">reference_price_30d</text><text class="t" x="1546" y="220">FLOAT64</text>
+  <text class="m" x="1148" y="244">history_days_count</text><text class="t" x="1546" y="244">INT64</text>
+  <text class="m" x="1148" y="268">is_fake_promo<tspan class="n" dx="6">NULL if &lt; 14d</tspan></text><text class="t" x="1546" y="268">BOOL</text>
+
+  <!-- ================= int_price_change_events ================= -->
+  <rect x="1100" y="306" width="460" height="208" rx="10" fill="#fff" stroke="#FDBA74" stroke-width="1.5" filter="url(#sh)"/>
+  <path d="M1100 342 V316 a10 10 0 0 1 10 -10 H1550 a10 10 0 0 1 10 10 V342 Z" fill="#C2410C"/>
+  <text x="1116" y="330" font-family="'JetBrains Mono', Consolas, monospace" font-size="14" font-weight="700" fill="#fff">int_price_change_events</text>
+  <rect x="1448" y="316" width="100" height="20" rx="10" fill="#FFEDD5"/>
+  <text x="1498" y="330" font-size="11" font-weight="700" fill="#9A3412" text-anchor="middle">Event table</text>
+  <rect x="1101" y="342" width="458" height="20" fill="#FFF7ED"/>
+  <text x="1116" y="356" font-size="11" fill="#9A3412">Event grain: one row per price change</text>
+
+  <rect x="1114" y="367" width="24" height="14" rx="4" fill="#3B82F6"/><text class="bd" x="1126" y="378">FK</text>
+  <text class="m" x="1148" y="378">product_id</text><text class="t" x="1546" y="378">INT64</text>
+  <text class="m" x="1148" y="402">prev_price</text><text class="t" x="1546" y="402">INT64</text>
+  <text class="m" x="1148" y="426">new_price</text><text class="t" x="1546" y="426">INT64</text>
+  <text class="m" x="1148" y="450">price_change_pct</text><text class="t" x="1546" y="450">FLOAT64</text>
+  <text class="m" x="1148" y="474">direction<tspan class="n" dx="6">UP | DOWN</tspan></text><text class="t" x="1546" y="474">STRING</text>
+  <text class="m" x="1148" y="498">gap_days</text><text class="t" x="1546" y="498">INT64</text>
+
+  <!-- ================= int_promo_periods ================= -->
+  <rect x="1100" y="536" width="460" height="208" rx="10" fill="#fff" stroke="#FDBA74" stroke-width="1.5" filter="url(#sh)"/>
+  <path d="M1100 572 V546 a10 10 0 0 1 10 -10 H1550 a10 10 0 0 1 10 10 V572 Z" fill="#C2410C"/>
+  <text x="1116" y="560" font-family="'JetBrains Mono', Consolas, monospace" font-size="14" font-weight="700" fill="#fff">int_promo_periods</text>
+  <rect x="1432" y="546" width="116" height="20" rx="10" fill="#FFEDD5"/>
+  <text x="1490" y="560" font-size="11" font-weight="700" fill="#9A3412" text-anchor="middle">Interval table</text>
+  <rect x="1101" y="572" width="458" height="20" fill="#FFF7ED"/>
+  <text x="1116" y="586" font-size="11" fill="#9A3412">Interval grain: one row per promo island (Gaps &amp; Islands)</text>
+
+  <rect x="1114" y="597" width="24" height="14" rx="4" fill="#3B82F6"/><text class="bd" x="1126" y="608">FK</text>
+  <text class="m" x="1148" y="608">product_id</text><text class="t" x="1546" y="608">INT64</text>
+  <text class="m" x="1148" y="632">promo_start_date</text><text class="t" x="1546" y="632">DATE</text>
+  <text class="m" x="1148" y="656">promo_end_date</text><text class="t" x="1546" y="656">DATE</text>
+  <text class="m" x="1148" y="680">duration_days</text><text class="t" x="1546" y="680">INT64</text>
+  <text class="m" x="1148" y="704">promo_fatigue_slope</text><text class="t" x="1546" y="704">FLOAT64</text>
+  <text class="m" x="1148" y="728">is_fatigued</text><text class="t" x="1546" y="728">BOOL</text>
+
+  <!-- ================= Callout ================= -->
+  <rect x="40" y="772" width="960" height="108" rx="12" fill="#fff" stroke="#CBD5E1" filter="url(#sh)"/>
+  <rect x="40" y="772" width="6" height="108" rx="3" fill="#1E3A8A"/>
+  <text x="64" y="798" font-size="14" font-weight="700" fill="#0F172A">Hybrid Star Schema Decision</text>
+  <rect x="780" y="782" width="204" height="24" rx="12" fill="#DCFCE7" stroke="#4ADE80"/>
+  <text x="882" y="799" font-size="12" font-weight="800" fill="#166534" text-anchor="middle">-96.67% bytes scanned</text>
+  <text x="64" y="824" font-size="12" fill="#334155">SCD2 dimensions preserve historical attributes (DROPPED_OUT_OF_TOP_N &amp; HISTORICAL), while selective</text>
+  <text x="64" y="843" font-size="12" fill="#334155">denormalization of category_id, brand_name on the fact enables BigQuery partition pruning &amp; clustering</text>
+  <text x="64" y="862" font-size="12" fill="#334155">(up to -96.67% bytes scanned over 30d) without heavy BI joins.</text>
+
+  <!-- ================= Legend ================= -->
+  <rect x="1020" y="772" width="540" height="108" rx="12" fill="#fff" stroke="#CBD5E1" filter="url(#sh)"/>
+  <text x="1040" y="798" font-size="13" font-weight="700" fill="#0F172A">Legend</text>
+  <rect x="1040" y="812" width="24" height="14" rx="4" fill="#F59E0B"/><text class="bd" x="1052" y="823">PK</text>
+  <text x="1072" y="823" font-size="11.5" fill="#334155">Primary key</text>
+  <rect x="1040" y="838" width="24" height="14" rx="4" fill="#3B82F6"/><text class="bd" x="1052" y="849">FK</text>
+  <text x="1072" y="849" font-size="11.5" fill="#334155">Foreign key</text>
+  <rect x="1170" y="812" width="24" height="14" rx="4" fill="#14B8A6"/><text class="bd" x="1182" y="823">BK</text>
+  <text x="1202" y="823" font-size="11.5" fill="#334155">Business key</text>
+  <rect x="1170" y="838" width="24" height="14" rx="4" fill="#16A34A"/><text class="bd" x="1182" y="849">DN</text>
+  <text x="1202" y="849" font-size="11.5" fill="#334155">Denormalized</text>
+
+  <g stroke="#334155" stroke-width="2" fill="none">
+    <path d="M1310 819 H1360"/><path d="M1318 813 V825 M1324 813 V825"/>
+    <path d="M1344 819 L1360 812 M1344 819 L1360 819 M1344 819 L1360 826"/>
+  </g>
+  <text x="1372" y="823" font-size="11.5" fill="#334155">1 : N relationship</text>
+  <path d="M1310 845 H1360" stroke="#64748B" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#aG)"/>
+  <text x="1372" y="849" font-size="11.5" fill="#334155">derived from</text>
+  <text x="1040" y="872" font-size="10.5" fill="#94A3B8">Column types are illustrative; verify against the dbt model YAML.</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo2NmIyZGM3My02ZTVjLTQyNTItOTkxNy0zYTJlNmE4MjM2ZDIAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaGt0aK9tBtkQO9+Yxkyy3eMAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpkZjQ0Y2Y5Yy1iM2EwLTQ4NTUtOWQ1Yy1kMGVjYTFhNmUyMTNscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNo5P93nEMox7NHO301P/FWKwAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggnmHG3yje2l80rum9ayVrBHhdWl085pWcRlcTIlEw8mekZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaCVpMr7lSkxxSjualmh/0nAAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIB4A1y1rN1adXkY0afC3NQfULaNfhA16LsjEJkd8W0IhZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GUiqZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjY2YjJkYzczLTZlNWMtNDI1Mi05OTE3LTNhMmU2YTgyMzZkMi9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjBlNDgwMWZlLTYzMjctNDUxNi1hOWI1LTAyZTg2NTRhYWM1NHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCCeYcbfKN7aXzSu6b1rJWsEeF1aXTzmlZxGVxMiUTDyZ6JjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggJLJ35GQDlULKxnIYYn3GUm33VSIVC+sLNy4pm7yrFQGiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgg7pvrHyZeKF87I1Ow3rAdOd7y6Yct8IOa+jLGte0YJJF0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQCC0vkfRvd5O3S3D7DbnbVSj2zkCOlXlUG1BdV0xYAP260rUl7pO1gSZ+fnthwYus6Xe3tmw0gV5sqpXH6YLVbc=</c2pa:manifest></metadata></svg>

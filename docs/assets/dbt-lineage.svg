@@ -1,0 +1,193 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" font-family="Inter, 'Segoe UI', Arial, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+  <defs>
+    <marker id="aB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="10" markerHeight="10" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10z" fill="#1D4ED8"/></marker>
+    <filter id="sh" x="-5%" y="-5%" width="110%" height="115%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.08"/></filter>
+  </defs>
+
+  <rect width="1600" height="900" fill="#F8FAFC"/>
+
+  <!-- Title -->
+  <text x="30" y="40" font-size="26" font-weight="700" fill="#0F172A">dbt Data Lineage &amp; Warehouse Layering</text>
+  <text x="30" y="62" font-size="14" fill="#475569">Bronze → Silver → Gold · tiki_raw → tiki_dev_staging → tiki_dev_intermediate → tiki_dev_marts</text>
+
+  <!-- ===== Column frames ===== -->
+  <rect x="30" y="88" width="290" height="664" rx="16" fill="#fff" stroke="#86EFAC" stroke-width="1.5" filter="url(#sh)"/>
+  <text x="48" y="114" font-size="15" font-weight="700" fill="#166534">Bronze</text>
+  <text x="48" y="132" font-size="11" fill="#64748B">tiki_raw · BigQuery sources</text>
+
+  <rect x="370" y="88" width="330" height="664" rx="16" fill="#fff" stroke="#93C5FD" stroke-width="1.5" filter="url(#sh)"/>
+  <text x="388" y="114" font-size="15" font-weight="700" fill="#1E3A8A">Silver · Staging</text>
+  <text x="388" y="132" font-size="11" fill="#64748B">tiki_dev_staging · VIEW · 0 storage cost</text>
+
+  <rect x="750" y="88" width="430" height="664" rx="16" fill="#fff" stroke="#C4B5FD" stroke-width="1.5" filter="url(#sh)"/>
+  <text x="768" y="114" font-size="15" font-weight="700" fill="#5B21B6">Silver · Snapshots &amp; Intermediate</text>
+  <text x="768" y="132" font-size="11" fill="#64748B">tiki_dev_intermediate · TABLE</text>
+
+  <rect x="1230" y="88" width="340" height="664" rx="16" fill="#fff" stroke="#FCD34D" stroke-width="1.5" filter="url(#sh)"/>
+  <text x="1248" y="114" font-size="15" font-weight="700" fill="#92400E">Gold · Marts</text>
+  <text x="1248" y="132" font-size="11" fill="#64748B">tiki_dev_marts · TABLE</text>
+
+  <!-- ===== Column 1: Bronze ===== -->
+  <rect x="45" y="160" width="260" height="165" rx="10" fill="#DCFCE7" stroke="#4ADE80"/>
+  <text x="59" y="182" font-size="12.5" font-weight="700" fill="#166534">raw_listings</text>
+  <text x="59" y="204" font-size="11" fill="#475569">Partition: snapshot_date</text>
+  <text x="59" y="222" font-size="11" fill="#475569">Cluster: category_id, brand_name</text>
+  <text x="59" y="244" font-size="11" fill="#475569">Free batch load (Parquet)</text>
+  <rect x="59" y="272" width="200" height="26" rx="13" fill="#fff" stroke="#4ADE80"/>
+  <text x="159" y="289" font-size="12" font-weight="800" fill="#166534" text-anchor="middle">-96.67% bytes scanned</text>
+
+  <rect x="45" y="380" width="260" height="140" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-dasharray="5 4"/>
+  <text x="59" y="402" font-size="12" font-weight="700" fill="#334155">Loaded by</text>
+  <text x="59" y="426" font-size="11" fill="#475569">Free batch load +</text>
+  <text x="59" y="444" font-size="11" fill="#475569">Stage-and-Swap DML</text>
+  <text x="59" y="468" font-size="11" fill="#475569">Idempotent per snapshot_date,</text>
+  <text x="59" y="486" font-size="11" fill="#475569">run_slot, category_id</text>
+
+  <rect x="45" y="600" width="260" height="136" rx="10" fill="#DCFCE7" stroke="#4ADE80"/>
+  <text x="59" y="622" font-size="12.5" font-weight="700" fill="#166534">ops_crawl_run</text>
+  <text x="59" y="646" font-size="11" fill="#475569">Crawl telemetry</text>
+  <text x="59" y="664" font-size="11" fill="#475569">DLQ / schema drift counts</text>
+  <text x="59" y="682" font-size="11" fill="#475569">Page and coverage stats</text>
+
+  <!-- ===== Column 2: Staging views ===== -->
+  <rect x="385" y="160" width="300" height="340" rx="10" fill="#DBEAFE" stroke="#60A5FA"/>
+  <text x="399" y="182" font-size="12.5" font-weight="700" fill="#1E3A8A">stg_listings</text>
+  <g font-size="11.5" font-weight="600" fill="#1E293B" text-anchor="middle">
+    <rect x="399" y="205" width="272" height="30" rx="15" fill="#fff" stroke="#93C5FD"/><text x="535" y="225">Clean nulls</text>
+    <rect x="399" y="250" width="272" height="30" rx="15" fill="#fff" stroke="#93C5FD"/><text x="535" y="270">Infer seller_group</text>
+    <rect x="399" y="295" width="272" height="30" rx="15" fill="#fff" stroke="#93C5FD"/><text x="535" y="315">discount_depth</text>
+    <rect x="399" y="340" width="272" height="30" rx="15" fill="#fff" stroke="#93C5FD"/><text x="535" y="360">Top-1,000 flag</text>
+  </g>
+  <text x="399" y="470" font-size="11" fill="#64748B">Feeds snapshots + daily metrics</text>
+
+  <rect x="385" y="600" width="300" height="136" rx="10" fill="#DBEAFE" stroke="#60A5FA"/>
+  <text x="399" y="622" font-size="12.5" font-weight="700" fill="#1E3A8A">stg_crawl_runs</text>
+  <g font-size="11.5" font-weight="600" fill="#1E293B" text-anchor="middle">
+    <rect x="399" y="642" width="130" height="26" rx="13" fill="#fff" stroke="#93C5FD"/><text x="464" y="659">page_success_rate</text>
+    <rect x="539" y="642" width="80" height="26" rx="13" fill="#fff" stroke="#93C5FD"/><text x="579" y="659">dlq_rate</text>
+    <rect x="399" y="678" width="115" height="26" rx="13" fill="#fff" stroke="#93C5FD"/><text x="456" y="695">coverage_rate</text>
+  </g>
+
+  <!-- ===== Column 3: Snapshots ===== -->
+  <rect x="765" y="152" width="400" height="200" rx="12" fill="#F5F3FF" stroke="#DDD6FE"/>
+  <text x="780" y="172" font-size="11.5" font-weight="700" fill="#5B21B6">SCD Type 2 snapshots · strategy='check'</text>
+
+  <rect x="780" y="182" width="370" height="78" rx="10" fill="#EDE9FE" stroke="#A78BFA"/>
+  <text x="794" y="204" font-size="12.5" font-weight="700" fill="#5B21B6">snp_seller</text>
+  <text x="794" y="224" font-size="11" fill="#475569">Tracks tiki_verified, seller_group</text>
+  <text x="794" y="242" font-size="11" fill="#475569">SCD2 history per seller</text>
+
+  <rect x="780" y="270" width="370" height="76" rx="10" fill="#EDE9FE" stroke="#A78BFA"/>
+  <text x="794" y="292" font-size="12.5" font-weight="700" fill="#5B21B6">snp_product</text>
+  <text x="794" y="312" font-size="11" fill="#475569">invalidate_hard_deletes=True</text>
+  <text x="794" y="330" font-size="11" fill="#475569">Tracks availability &amp; Top-1,000</text>
+
+  <!-- ===== Column 3: Intermediate ===== -->
+  <rect x="765" y="366" width="400" height="379" rx="12" fill="#FFF7ED" stroke="#FED7AA"/>
+  <text x="780" y="386" font-size="11.5" font-weight="700" fill="#9A3412">Complex SQL modeling</text>
+
+  <rect x="780" y="400" width="370" height="180" rx="10" fill="#FFEDD5" stroke="#FB923C"/>
+  <text x="794" y="423" font-size="12.5" font-weight="700" fill="#9A3412">int_daily_product_metrics</text>
+  <text x="794" y="447" font-size="11" fill="#475569">Grain: product_id × date</text>
+  <text x="794" y="467" font-size="11" fill="#475569">daily_closing + gap_days = 1 guard</text>
+  <text x="794" y="487" font-size="11" fill="#475569">30d RANGE window</text>
+  <text x="794" y="507" font-size="11" fill="#475569">Self-join + APPROX_QUANTILES median</text>
+  <text x="794" y="560" font-size="11" fill="#9A3412" font-weight="600">Core model · 5 downstream models</text>
+
+  <rect x="780" y="618" width="185" height="117" rx="10" fill="#FFEDD5" stroke="#FB923C"/>
+  <text x="794" y="640" font-size="11.5" font-weight="700" fill="#9A3412">int_price_change_events</text>
+  <text x="794" y="664" font-size="11" fill="#475569">Event table</text>
+  <text x="794" y="682" font-size="11" fill="#475569">LAG(price) → UP / DOWN</text>
+
+  <rect x="980" y="618" width="170" height="117" rx="10" fill="#FFEDD5" stroke="#FB923C"/>
+  <text x="994" y="640" font-size="11.5" font-weight="700" fill="#9A3412">int_promo_periods</text>
+  <text x="994" y="664" font-size="11" fill="#475569">Interval table</text>
+  <text x="994" y="682" font-size="11" fill="#475569">Gaps &amp; Islands</text>
+  <text x="994" y="700" font-size="11" fill="#475569">→ promo_fatigue_slope</text>
+
+  <path d="M872 580 V616" stroke="#1D4ED8" stroke-width="2.4" fill="none" marker-end="url(#aB)"/>
+  <path d="M1065 580 V616" stroke="#1D4ED8" stroke-width="2.4" fill="none" marker-end="url(#aB)"/>
+
+  <!-- ===== Column 4: Gold ===== -->
+  <rect x="1245" y="160" width="310" height="90" rx="10" fill="#FEF3C7" stroke="#F59E0B"/>
+  <text x="1259" y="182" font-size="12.5" font-weight="700" fill="#92400E">dim_seller</text>
+  <rect x="1500" y="170" width="44" height="18" rx="9" fill="#fff" stroke="#F59E0B"/><text x="1522" y="183" font-size="10.5" font-weight="700" fill="#92400E" text-anchor="middle">Dim</text>
+  <text x="1259" y="206" font-size="11" fill="#475569">seller_sk · seller_group</text>
+  <text x="1259" y="224" font-size="11" fill="#475569">is_current (SCD2)</text>
+
+  <rect x="1245" y="262" width="310" height="128" rx="10" fill="#FEF3C7" stroke="#F59E0B"/>
+  <text x="1259" y="284" font-size="12.5" font-weight="700" fill="#92400E">dim_product</text>
+  <rect x="1500" y="272" width="44" height="18" rx="9" fill="#fff" stroke="#F59E0B"/><text x="1522" y="285" font-size="10.5" font-weight="700" fill="#92400E" text-anchor="middle">Dim</text>
+  <text x="1259" y="308" font-size="11" fill="#475569">product_sk · lifecycle_status:</text>
+  <text x="1259" y="326" font-size="11" fill="#475569">NEW / ACTIVE / OUT_OF_STOCK /</text>
+  <text x="1259" y="344" font-size="11" fill="#475569">DROPPED_OUT_OF_TOP_N / HISTORICAL</text>
+
+  <rect x="1245" y="402" width="310" height="106" rx="10" fill="#FEF3C7" stroke="#F59E0B"/>
+  <text x="1259" y="424" font-size="12.5" font-weight="700" fill="#92400E">fct_product_daily</text>
+  <rect x="1500" y="412" width="44" height="18" rx="9" fill="#fff" stroke="#F59E0B"/><text x="1522" y="425" font-size="10.5" font-weight="700" fill="#92400E" text-anchor="middle">Fact</text>
+  <text x="1259" y="448" font-size="11" fill="#475569">Periodic snapshot fact</text>
+  <text x="1259" y="466" font-size="11" fill="#475569">is_pricing_error_anomaly</text>
+  <rect x="1259" y="474" width="90" height="22" rx="11" fill="#fff" stroke="#F59E0B"/><text x="1304" y="489" font-size="11" font-weight="700" fill="#92400E" text-anchor="middle">Z &lt; -2.5</text>
+
+  <rect x="1245" y="520" width="310" height="104" rx="10" fill="#FEF3C7" stroke="#F59E0B"/>
+  <text x="1259" y="542" font-size="12.5" font-weight="700" fill="#92400E">mart_promo_quality</text>
+  <rect x="1500" y="530" width="44" height="18" rx="9" fill="#fff" stroke="#F59E0B"/><text x="1522" y="543" font-size="10.5" font-weight="700" fill="#92400E" text-anchor="middle">Mart</text>
+  <text x="1259" y="568" font-size="11" fill="#475569">is_fake_promo</text>
+  <text x="1259" y="586" font-size="11" fill="#475569">Guard: ≥ 14d history required</text>
+
+  <rect x="1245" y="636" width="310" height="100" rx="10" fill="#1E3A8A" stroke="#1E40AF"/>
+  <text x="1259" y="658" font-size="12.5" font-weight="700" fill="#fff">mart_crawl_health</text>
+  <rect x="1500" y="646" width="44" height="18" rx="9" fill="#fff" stroke="#93C5FD"/><text x="1522" y="659" font-size="10.5" font-weight="700" fill="#1E3A8A" text-anchor="middle">Ops</text>
+  <text x="1259" y="684" font-size="11" fill="#DBEAFE">Daily SLOs</text>
+  <text x="1259" y="702" font-size="11" fill="#DBEAFE">Grain: category_id × date</text>
+
+  <!-- ===== Lineage arrows ===== -->
+  <g stroke="#1D4ED8" stroke-width="2.4" fill="none" stroke-linecap="round">
+    <!-- Bronze -> Staging -->
+    <path d="M305 240 H383" marker-end="url(#aB)"/>
+    <path d="M305 668 H383" marker-end="url(#aB)"/>
+    <!-- Staging -> Snapshots / Intermediate -->
+    <path d="M685 250 C735 250 730 222 778 222" marker-end="url(#aB)"/>
+    <path d="M685 335 C735 335 730 308 778 308" marker-end="url(#aB)"/>
+    <path d="M685 470 H778" marker-end="url(#aB)"/>
+    <!-- Snapshots -> Dims -->
+    <path d="M1150 222 H1243" marker-end="url(#aB)"/>
+    <path d="M1150 308 H1243" marker-end="url(#aB)"/>
+    <!-- Intermediate -> Gold -->
+    <path d="M1150 425 C1200 425 1195 372 1243 372" marker-end="url(#aB)"/>
+    <path d="M1150 475 H1243" marker-end="url(#aB)"/>
+    <path d="M1150 550 C1200 550 1195 575 1243 575" marker-end="url(#aB)"/>
+    <!-- Staging crawl runs -> mart_crawl_health -->
+    <path d="M535 736 V772 H1400 V738" stroke-linejoin="round" marker-end="url(#aB)"/>
+  </g>
+  <text x="960" y="766" font-size="11" fill="#64748B" text-anchor="middle">daily SLO metrics</text>
+
+  <!-- ===== Data Quality Gate ===== -->
+  <rect x="30" y="795" width="760" height="85" rx="14" fill="#fff" stroke="#86EFAC" stroke-width="1.5" filter="url(#sh)"/>
+  <g transform="translate(48,808)">
+    <path d="M20 2 L36 8 V22 C36 32 28 40 20 43 C12 40 4 32 4 22 V8 Z" fill="#16A34A"/>
+    <polyline points="12,22 18,28 29,15" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="105" y="827" font-size="16" font-weight="700" fill="#0F172A">Data Quality Gate</text>
+  <text x="105" y="847" font-size="12" fill="#64748B">dbt test · 50.06 s</text>
+  <rect x="330" y="806" width="215" height="32" rx="16" fill="#DCFCE7" stroke="#4ADE80"/>
+  <text x="437" y="827" font-size="14" font-weight="800" fill="#166534" text-anchor="middle">61/61 dbt tests PASS</text>
+  <rect x="560" y="806" width="130" height="32" rx="16" fill="#DCFCE7" stroke="#4ADE80"/>
+  <text x="625" y="827" font-size="14" font-weight="800" fill="#166534" text-anchor="middle">0 Warnings</text>
+  <rect x="330" y="846" width="150" height="26" rx="13" fill="#F1F5F9" stroke="#CBD5E1"/>
+  <text x="405" y="863" font-size="12" font-weight="600" fill="#334155" text-anchor="middle">57 schema tests</text>
+  <rect x="495" y="846" width="245" height="26" rx="13" fill="#F1F5F9" stroke="#CBD5E1"/>
+  <text x="617" y="863" font-size="12" font-weight="600" fill="#334155" text-anchor="middle">4 singular reconciliation tests</text>
+
+  <!-- ===== Legend ===== -->
+  <rect x="810" y="795" width="760" height="85" rx="14" fill="#fff" stroke="#CBD5E1" filter="url(#sh)"/>
+  <text x="828" y="815" font-size="13" font-weight="700" fill="#0F172A">Legend · node types</text>
+  <g font-size="12" fill="#334155">
+    <rect x="830" y="826" width="22" height="16" rx="4" fill="#DCFCE7" stroke="#4ADE80"/><text x="862" y="839">Source (BigQuery table)</text>
+    <rect x="1070" y="826" width="22" height="16" rx="4" fill="#DBEAFE" stroke="#60A5FA"/><text x="1102" y="839">Staging view</text>
+    <rect x="1320" y="826" width="22" height="16" rx="4" fill="#EDE9FE" stroke="#A78BFA"/><text x="1352" y="839">SCD2 snapshot</text>
+    <rect x="830" y="852" width="22" height="16" rx="4" fill="#FFEDD5" stroke="#FB923C"/><text x="862" y="865">Intermediate table</text>
+    <rect x="1070" y="852" width="22" height="16" rx="4" fill="#FEF3C7" stroke="#F59E0B"/><text x="1102" y="865">Gold mart (dim / fact / mart)</text>
+    <rect x="1320" y="852" width="22" height="16" rx="4" fill="#1E3A8A" stroke="#1E40AF"/><text x="1352" y="865">Ops mart</text>
+  </g>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo5ZTI1NWYxOS02ZmYzLTQ3YmItYjJhNS02NDQ0YjczMjAzYjUAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaMCGJhWGR5O9qM31oFvCjdkAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDozOTI0NTJmZC1mOWRkLTRhM2EtOTM0Mi1hZDY2MjRhNjQwMDFscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoOBdufcKS8X/BEZU+/5Q3ZQAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggUE0zzOeNgjwb07W1qnfJkKoGFhTLqoD1jz9PhsG1uLGkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaEAkTvsDuPfFafBIxRLzfGkAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYICIVc8Zrz/bB3/Y6Xnl5P9iuCnTyaBiNoh0O8RFR2uqOZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GTsjZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjllMjU1ZjE5LTZmZjMtNDdiYi1iMmE1LTY0NDRiNzMyMDNiNS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjdlZmY3YTNlLThmZjktNDQ5MC1iMjFiLTQ1ZmM1Mzg3OGM3Y3JjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCBQTTPM542CPBvTtbWqd8mQqgYWFMuqgPWPP0+GwbW4saJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggh9V7h9mdjPHSvcitsvhX2HlyC9LiYymxWRHm5e/HC+uiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgg6X2j6YX46tZSrDMlyLAFZOnP6lICRP2NtG4YkFf4hzl0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQGb5ZKHjSq8qDXBYJCZRJprL8ET8j9zT8V++bSpdb/G/sYoW3ms6WsCccYc3ZtQgjpK+rnBiBWByHTkHAEHL8/Y=</c2pa:manifest></metadata></svg>
